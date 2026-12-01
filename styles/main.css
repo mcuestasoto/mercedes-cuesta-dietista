@@ -54,9 +54,8 @@
   --cta-hover-bg: color-mix(in srgb, var(--cta-bg) 80%, var(--accent) 20%);
   --cta-active-bg: color-mix(in srgb, var(--cta-bg) 65%, var(--accent) 35%);
 
-  /* Acciones secundarias (Email, Instagram, Ir a FullGas, Copiar
-     código): misma altura/radio/tipografía/padding que el CTA, pero
-     sin competir con él — fondo claro, texto y borde en el verde de
+  /* Acciones secundarias (Email, Instagram): misma altura, radio,
+     tipografía y padding que el CTA, pero sin competir con él — fondo claro, texto y borde en el verde de
      marca ya usado para texto en el resto de la web. */
   --btn-secondary-bg: var(--card);
   --btn-secondary-text: var(--accent-text);
@@ -515,12 +514,12 @@ button:focus-visible {
    No hay variantes "primaria/secundaria": la jerarquía la da la
    posición y el contexto, nunca la opacidad ni el color del botón.
    Mismo fondo, texto, borde, radio, tipografía, peso, padding, altura
-   y estados en todos los sitios donde aparece (nav, hero, contacto,
-   colaboraciones y el flotante de WhatsApp). */
+   y estados en todos los sitios donde aparece (nav, hero, contacto
+   y el flotante de WhatsApp). */
 /* Dos variantes, misma forma: altura, radio, tipografía y padding
    idénticos en las dos, para que solo cambie el color y nunca el
    tamaño o la forma. Por defecto .button es la variante secundaria
-   (Email, Instagram, Ir a FullGas...); [data-whatsapp-link] la
+   (Email, Instagram...); [data-whatsapp-link] la
    convierte en el CTA principal — así cualquier "Quiero empezar"
    (header, hero, Programa, Contacto) lo hereda automáticamente, sin
    depender de una clase extra que se pueda olvidar al añadir uno
@@ -1066,99 +1065,12 @@ button:focus-visible {
   .contact__actions .button { width: 100%; }
 }
 
-/* Cierre de la Home: Contacto (2/3) y Colaboraciones (1/3) en la misma
-   fila en escritorio, apiladas en móvil, siempre con una separación
-   clara entre ambos bloques — una regla horizontal cuando están
-   apilados, una regla vertical cuando están lado a lado. Contacto
-   nunca pierde peso frente a Colaboraciones: tiene el doble de ancho
-   y va primero en las dos disposiciones. */
-.closing-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-}
-
-.closing-row__contact {
+/* Bloque de Contacto: texto y botones apilados con aire entre ellos. */
+.contact__body {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
-
-.closing-row__collab {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.closing-row__collab h3 {
-  font-weight: 500;
-  font-size: 20px;
-  margin: 0;
-  letter-spacing: 0.01em;
-}
-
-@media (min-width: 1024px) {
-  .closing-row {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 64px;
-    align-items: start;
-  }
-
-  .closing-row__collab {
-    padding-top: 0;
-    border-top: none;
-    border-left: 1px solid var(--line);
-    padding-left: 48px;
-  }
-}
-
-.collab__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-
-/* Mismo criterio que .contact__actions: apiladas a ancho completo en
-   móvil. Sin esto, "Ir a FullGas" cabía en la misma fila que "Copiar
-   código" pegado al borde derecho — justo donde flota el botón de
-   WhatsApp — y quedaba tapado por él al pasar por esa zona al hacer
-   scroll. */
-@media (max-width: 560px) {
-  .collab__actions { width: 100%; }
-  .collab__actions .collab__code,
-  .collab__actions .button { width: 100%; }
-}
-
-/* Botón de utilidad (copia un código, no navega ni convierte): usa la
-   variante secundaria, misma forma que .button pero sin competir
-   visualmente con el CTA. */
-.collab__code {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 1.5;
-  min-height: 44px;
-  background: var(--btn-secondary-bg);
-  color: var(--btn-secondary-text);
-  border: 1px solid var(--btn-secondary-border);
-  padding: 14px 24px;
-  border-radius: var(--radius);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 150ms ease;
-  /* Ancho fijo (cabe "Código copiado"), para que el cambio de texto al
-     copiar no encoja el botón ni mueva el resto del contenido. */
-  min-width: 180px;
-}
-
-.collab__code:hover,
-.collab__code:active { background: var(--btn-secondary-hover-bg); }
-.collab__code:active { background: var(--btn-secondary-active-bg); }
 
 /* WhatsApp FAB: aparece/desaparece según el contexto de scroll (ver
    main.js), nunca por un número de píxeles fijo. Respeta el área

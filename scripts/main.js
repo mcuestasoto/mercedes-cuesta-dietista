@@ -297,44 +297,4 @@ if (fab && !document.querySelector('.legal-main') && heroCta && contactoEl && fo
   }).observe(footerEl);
 }
 
-/* Copy promo code */
-const copyButton = document.querySelector('[data-copy-code]');
-if (copyButton) {
-  const copyLabel = copyButton.querySelector('[data-copy-label]');
-  const defaultLabel = copyLabel ? copyLabel.textContent : '';
-  let copyTimeout;
-
-  const copyText = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    textarea.remove();
-  };
-
-  copyButton.addEventListener('click', async () => {
-    const code = copyButton.getAttribute('data-copy-code');
-    try {
-      await copyText(code);
-    } catch {
-      /* clipboard unavailable; label still confirms the code below */
-    }
-    copyButton.classList.add('is-copied');
-    if (copyLabel) copyLabel.textContent = 'Código copiado';
-    window.clearTimeout(copyTimeout);
-    copyTimeout = window.setTimeout(() => {
-      copyButton.classList.remove('is-copied');
-      if (copyLabel) copyLabel.textContent = defaultLabel;
-    }, 2200);
-  });
-}
-
 });
