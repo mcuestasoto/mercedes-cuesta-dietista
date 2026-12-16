@@ -51,7 +51,7 @@ mercedes-cuesta-dietista/
 │   └── back-to-home.html
 ├── assets/
 │   ├── images/
-│   ├── fonts/
+│   ├── fonts/        # Montserrat + licencia OFL
 │   └── logo/
 ├── pages/
 │   ├── aviso-legal.html
@@ -80,3 +80,5 @@ El proyecto utiliza `fetch()` para cargar elementos compartidos, por lo que debe
 El repositorio se publica como proyecto de portfolio para mostrar el desarrollo técnico de una web profesional en producción.
 
 El diseño, los textos y las imágenes pertenecen a Mercedes Cuesta y no están autorizados para su reutilización fuera de este contexto.
+
+La tipografía Montserrat se distribuye bajo la SIL Open Font License 1.1; el texto completo está en `assets/fonts/LICENSE-montserrat.txt`.
