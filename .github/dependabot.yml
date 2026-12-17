@@ -1,0 +1,19 @@
+# Actualizaciones automáticas de dependencias de desarrollo y de GitHub Actions.
+# Una vez al mes y agrupadas, para recibir como mucho un PR por ecosistema.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dev-tools:
+        patterns: ["*"]
