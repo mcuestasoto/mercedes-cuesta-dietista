@@ -8,7 +8,7 @@
    emoji mal codificado...). Aquí se construye una sola vez y se aplica
    a todos los [data-whatsapp-link], sea cual sea su href estático. */
 const WHATSAPP_PHONE = '34614821010';
-const WHATSAPP_MESSAGE = 'Hola Mercedes 🙂 he visto tu web y me gustaría empezar';
+const WHATSAPP_MESSAGE = 'Hola, Mercedes. Me gustaría tener información sobre el Programa nutricional · 12 semanas. Quiero trabajar…';
 const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 document.querySelectorAll('[data-whatsapp-link]').forEach((el) => el.setAttribute('href', WHATSAPP_URL));
 
@@ -88,7 +88,7 @@ allNavLinks.forEach((link) => {
 });
 
 /* Active section highlighting */
-const spySections = ['como-trabajo', 'programa', 'sobre-mi', 'testimonios', 'preguntas-frecuentes', 'contacto']
+const spySections = ['que-trabajamos', 'programa', 'sobre-mi', 'testimonios', 'preguntas-frecuentes', 'contacto']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 

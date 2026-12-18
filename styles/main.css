@@ -1372,3 +1372,61 @@ button:focus-visible {
     text-align: left;
   }
 }
+
+/* Mejoras de contenido (dic. 2026): listas de texto, rejilla de 3
+   tarjetas, bloque "Qué incluye" y proceso de 6 pasos en 3 columnas. */
+.text-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 72ch;
+}
+
+.text-list li {
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.text-list li::marker { color: var(--accent-text); }
+
+@media (min-width: 1024px) {
+  .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .process-horizontal--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+}
+
+.programa-includes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.programa-includes h3 {
+  font-weight: 500;
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.programa-includes h4 {
+  font-weight: 500;
+  font-size: 17px;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.programa-includes__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .programa-includes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+}
+
