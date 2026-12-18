@@ -1,52 +1,49 @@
-/* Montserrat autoalojada (antes vía Google Fonts). Solo se declaran los
-   pesos y el subset realmente usados en el proyecto: 400 y 500, normal
-   (nunca 300/600 ni italic, y solo el subset "latin" de Google Fonts,
-   que ya cubre todos los caracteres del español: áéíóúñü¿¡). */
+/* DM Sans autoalojada (subset latin, cubre áéíóúñü¿¡): 400, 500 y 600. */
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/assets/fonts/montserrat-400.woff2') format('woff2');
+  src: url('/assets/fonts/dm-sans-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/assets/fonts/montserrat-500.woff2') format('woff2');
+  src: url('/assets/fonts/dm-sans-500.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/assets/fonts/montserrat-600.woff2') format('woff2');
+  src: url('/assets/fonts/dm-sans-600.woff2') format('woff2');
 }
 
 :root {
-  --bg: #FAF8F4;
-  --ink: #1E1E1B;
-  --muted: #3E4632;
-  --line: #D9D4C7;
-  --accent: #8B9A76;
+  --bg: #F5F4EF;
+  --ink: #201B1A;
+  --muted: #55504C;
+  --line: #E4E1DA;
+  --accent: #6182AD;
   /* Verde oliva oscurecido lo justo para leer como texto/borde sobre
      --bg Y sobre --card (contra --card, el tono de marca original,
      #697557, se quedaba en 4.28:1 — por debajo del 4.5:1 exigido). */
-  --accent-text: #5C6B47;
-  --card: #E8E1D2;
-  --hdr-bg: #FAF8F4;
-  --footer-bg: #1E1E1B;
-  --footer-ink: #D9D4C7;
-  --footer-line: #3A3A35;
+  --accent-text: #3F5C86;
+  --card: #FFF;
+  --hdr-bg: #F5F4EF;
+  --footer-bg: #EDEBE5;
+  --footer-ink: #3E3A38;
+  --footer-line: #DAD6CE;
 
   --secpad: 64px;
   --container: 1280px;
   --prose-width: 70ch;
   --gutter: 32px;
-  --radius: 4px;
+  --radius: 14px;
   --header-height: 72px;
 
   /* CTA principal ("Quiero empezar", en header/hero/Programa/Contacto
@@ -56,8 +53,8 @@
      ya da 7.14:1 contra la página), pero es lo que mantiene el botón
      identificable en oscuro, donde el relleno por sí solo cae a
      2.21:1 contra --bg oscuro. */
-  --cta-bg: #5C6B47;
-  --cta-text: #FAF8F4;
+  --cta-bg: #3F5C86;
+  --cta-text: #F5F4EF;
   --cta-border: var(--accent);
   --cta-hover-bg: color-mix(in srgb, var(--cta-bg) 80%, var(--accent) 20%);
   --cta-active-bg: color-mix(in srgb, var(--cta-bg) 65%, var(--accent) 35%);
@@ -65,11 +62,11 @@
   /* Acciones secundarias (Email, Instagram): misma altura, radio,
      tipografía y padding que el CTA, pero sin competir con él — fondo claro, texto y borde en el verde de
      marca ya usado para texto en el resto de la web. */
-  --btn-secondary-bg: var(--bg);
-  --btn-secondary-text: var(--accent-text);
-  --btn-secondary-border: var(--accent-text);
-  --btn-secondary-hover-bg: color-mix(in srgb, var(--bg) 88%, var(--accent-text) 12%);
-  --btn-secondary-active-bg: color-mix(in srgb, var(--bg) 76%, var(--accent-text) 24%);
+  --btn-secondary-bg: #FFF;
+  --btn-secondary-text: var(--ink);
+  --btn-secondary-border: #FFF;
+  --btn-secondary-hover-bg: color-mix(in srgb, #FFF 90%, var(--accent-text) 10%);
+  --btn-secondary-active-bg: color-mix(in srgb, #FFF 80%, var(--accent-text) 20%);
 
   /* Escala de espaciado: todo margen/gap/padding de más de un valor
      suelto debería salir de aquí, no inventarse por sección. */
@@ -82,7 +79,7 @@
   --space-7: 64px;
   --space-8: 96px;
 
-  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 
   color-scheme: light;
 }
@@ -173,7 +170,7 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
   padding: 0 var(--gutter);
 }
 
@@ -348,7 +345,7 @@ button:focus-visible {
 /* Sections */
 .section {
   background: var(--bg);
-  border-top: 1px solid var(--line);
+  border-top: none;
   padding: var(--secpad) var(--gutter);
   scroll-margin-top: var(--header-height);
 }
@@ -489,8 +486,8 @@ button:focus-visible {
   max-height: 600px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: none;
+  border-radius: 20px;
 }
 
 @media (max-width: 940px) {
@@ -535,9 +532,9 @@ button:focus-visible {
 .button {
   font-weight: 600;
   font-size: 15px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 14px 24px;
-  border-radius: var(--radius);
+  border-radius: 12px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -1002,8 +999,7 @@ button:focus-visible {
 
 .faq-list { display: flex; flex-direction: column; }
 
-.faq-item { border-top: 1px solid var(--line); }
-.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item { background: #FFF; border-radius: var(--radius); padding: 0 18px; margin-bottom: 10px; }
 
 .faq-item__heading { margin: 0; font: inherit; }
 
@@ -1174,7 +1170,7 @@ button:focus-visible {
 
 /* Mismo motivo que en .footer__links/.footer__legal: fondo oscuro,
    --accent-text no llega a 3:1 aquí. */
-.footer__logo:focus-visible { outline-color: var(--accent); }
+.footer__logo:focus-visible { outline-color: var(--accent-text); }
 
 .footer__logo img {
   height: 100%;
@@ -1212,12 +1208,12 @@ button:focus-visible {
 }
 
 .footer__links a:hover,
-.footer__legal a:hover { color: var(--accent); }
+.footer__legal a:hover { color: var(--accent-text); }
 
 /* El foco global usa --accent-text (2.84:1 sobre el footer oscuro, por
    debajo del 3:1 exigido); aquí --accent sí cumple, 5.56:1. */
 .footer__links a:focus-visible,
-.footer__legal a:focus-visible { outline-color: var(--accent); }
+.footer__legal a:focus-visible { outline-color: var(--accent-text); }
 
 .footer__divider { height: 1px; background: var(--footer-line); }
 
@@ -1455,7 +1451,7 @@ button:focus-visible {
 }
 
 .footer__credential a { color: inherit; text-decoration: none; }
-.footer__credential a:hover { color: var(--accent); }
+.footer__credential a:hover { color: var(--accent-text); }
 
 .brand-underline {
   background-image: linear-gradient(var(--accent), var(--accent));
@@ -1465,16 +1461,25 @@ button:focus-visible {
   padding-bottom: 0.06em;
 }
 
-/* Secciones sobre Sand claro: dentro, los bloques que antes eran Sand
-   pasan a Porcelain, y el verde de marca no se usa como texto pequeño
-   (4,42:1 sobre Sand), solo Carbon black y Charcoal brown. */
-#programa,
-#contacto { background: var(--card); }
+/* Programa sobre azul niebla y Contacto en azul profundo como cierre:
+   el azul de marca marca las dos partes clave de la página. */
+#programa { background: #E9EEF4; }
 
-#programa .programa-summary { background: var(--bg); }
+#programa .programa-summary { background: #FFF; }
 
-#programa .process-horizontal__number { color: var(--ink); font-weight: 600; }
+#programa .process-horizontal__number { color: var(--accent-text); font-weight: 600; }
 
 #programa .card-block,
 #programa .process-horizontal__step,
-#programa .programa__highlight { border-top-color: color-mix(in srgb, var(--line) 60%, var(--muted) 40%); }
+#programa .programa__highlight { border-top-color: #CDD6E2; }
+
+#contacto { background: #3F5C86; color: #F5F4EF; }
+
+#contacto .section-heading h2,
+#contacto .prose p { color: #F5F4EF; }
+
+#contacto .button[data-whatsapp-link] { background: #FFF; color: #3F5C86; border-color: #FFF; }
+
+#contacto .button:not([data-whatsapp-link]) { background: transparent; color: #F5F4EF; border-color: #F5F4EF; }
+
+#contacto a:focus-visible { outline-color: #F5F4EF; }
