@@ -682,20 +682,6 @@ button:focus-visible {
   margin: 3px 0 0;
 }
 
-.programa-questions {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-  gap: 32px;
-}
-
-@media (min-width: 1024px) {
-  .programa-questions {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-  }
-}
-
 .programa-process {
   display: flex;
   flex-direction: column;
@@ -1398,40 +1384,8 @@ button:focus-visible {
 
 @media (min-width: 1024px) {
   .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .process-horizontal--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+  .process-horizontal--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
 }
-
-.programa-includes {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.programa-includes h3 {
-  font-weight: 500;
-  font-size: 20px;
-  margin: 0;
-  letter-spacing: 0.01em;
-}
-
-.programa-includes h4 {
-  font-weight: 500;
-  font-size: 17px;
-  margin: 0;
-  letter-spacing: 0.01em;
-}
-
-.programa-includes__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-  gap: 32px;
-}
-
-@media (min-width: 1024px) {
-  .programa-includes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-}
-
 
 .hero__note {
   margin: 0;
