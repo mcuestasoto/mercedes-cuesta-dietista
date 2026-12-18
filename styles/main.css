@@ -18,18 +18,26 @@
   src: url('/assets/fonts/montserrat-500.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/montserrat-600.woff2') format('woff2');
+}
+
 :root {
   --bg: #FAF8F4;
   --ink: #1E1E1B;
-  --muted: #5E5E56;
+  --muted: #3E4632;
   --line: #D9D4C7;
   --accent: #8B9A76;
   /* Verde oliva oscurecido lo justo para leer como texto/borde sobre
      --bg Y sobre --card (contra --card, el tono de marca original,
      #697557, se quedaba en 4.28:1 — por debajo del 4.5:1 exigido). */
-  --accent-text: #5E684E;
-  --card: #F3EFE7;
-  --hdr-bg: #F1ECE0;
+  --accent-text: #5C6B47;
+  --card: #E8E1D2;
+  --hdr-bg: #FAF8F4;
   --footer-bg: #1E1E1B;
   --footer-ink: #D9D4C7;
   --footer-line: #3A3A35;
@@ -48,7 +56,7 @@
      ya da 7.14:1 contra la página), pero es lo que mantiene el botón
      identificable en oscuro, donde el relleno por sí solo cae a
      2.21:1 contra --bg oscuro. */
-  --cta-bg: #4F5742;
+  --cta-bg: #5C6B47;
   --cta-text: #FAF8F4;
   --cta-border: var(--accent);
   --cta-hover-bg: color-mix(in srgb, var(--cta-bg) 80%, var(--accent) 20%);
@@ -57,11 +65,11 @@
   /* Acciones secundarias (Email, Instagram): misma altura, radio,
      tipografía y padding que el CTA, pero sin competir con él — fondo claro, texto y borde en el verde de
      marca ya usado para texto en el resto de la web. */
-  --btn-secondary-bg: var(--card);
+  --btn-secondary-bg: var(--bg);
   --btn-secondary-text: var(--accent-text);
   --btn-secondary-border: var(--accent-text);
-  --btn-secondary-hover-bg: color-mix(in srgb, var(--card) 88%, var(--accent-text) 12%);
-  --btn-secondary-active-bg: color-mix(in srgb, var(--card) 76%, var(--accent-text) 24%);
+  --btn-secondary-hover-bg: color-mix(in srgb, var(--bg) 88%, var(--accent-text) 12%);
+  --btn-secondary-active-bg: color-mix(in srgb, var(--bg) 76%, var(--accent-text) 24%);
 
   /* Escala de espaciado: todo margen/gap/padding de más de un valor
      suelto debería salir de aquí, no inventarse por sección. */
@@ -525,7 +533,7 @@ button:focus-visible {
    depender de una clase extra que se pueda olvidar al añadir uno
    nuevo. */
 .button {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 15px;
   min-height: 44px;
   padding: 14px 24px;
@@ -604,7 +612,6 @@ button:focus-visible {
   flex-direction: column;
   gap: 8px;
   background: var(--card);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
 }
@@ -665,7 +672,7 @@ button:focus-visible {
 .programa-summary__item:first-child { border-top: none; padding-top: 0; }
 
 .programa-summary__item p:first-child {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 16px;
   margin: 0;
   letter-spacing: 0.01em;
@@ -946,7 +953,6 @@ button:focus-visible {
 
 .testimonial-card {
   background: var(--card);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 28px;
   display: flex;
@@ -1437,3 +1443,38 @@ button:focus-visible {
   line-height: 1.5;
   color: var(--muted);
 }
+
+/* Identidad visual (dic. 2026): marca sin logotipo, nombre como texto,
+   subrayado corto de marca y Sand claro en Programa y Contacto. */
+.nav__name {
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.footer__credential a { color: inherit; text-decoration: none; }
+.footer__credential a:hover { color: var(--accent); }
+
+.brand-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size: 100% 0.09em;
+  background-position: 0 96%;
+  padding-bottom: 0.06em;
+}
+
+/* Secciones sobre Sand claro: dentro, los bloques que antes eran Sand
+   pasan a Porcelain, y el verde de marca no se usa como texto pequeño
+   (4,42:1 sobre Sand), solo Carbon black y Charcoal brown. */
+#programa,
+#contacto { background: var(--card); }
+
+#programa .programa-summary { background: var(--bg); }
+
+#programa .process-horizontal__number { color: var(--ink); font-weight: 600; }
+
+#programa .card-block,
+#programa .process-horizontal__step,
+#programa .programa__highlight { border-top-color: color-mix(in srgb, var(--line) 60%, var(--muted) 40%); }
