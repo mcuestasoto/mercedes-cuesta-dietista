@@ -1430,3 +1430,10 @@ button:focus-visible {
   .programa-includes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
 }
 
+
+.hero__note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
