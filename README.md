@@ -4,7 +4,7 @@ Sitio web profesional en producción para mi actividad como dietista online, des
 
 🌐 **Demo:** https://mercedes-cuesta-dietista.vercel.app
 
-[![Preview de la web profesional de Mercedes Cuesta](assets/images/og-image.png)](https://mercedes-cuesta-dietista.vercel.app)
+[![Preview de la web profesional de Mercedes Cuesta](assets/images/og-mercedes-cuesta.png)](https://mercedes-cuesta-dietista.vercel.app)
 
 ![CI](https://github.com/mcuestasoto/mercedes-cuesta-dietista/actions/workflows/ci.yml/badge.svg)
 
