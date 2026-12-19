@@ -88,7 +88,7 @@ allNavLinks.forEach((link) => {
 });
 
 /* Active section highlighting */
-const spySections = ['que-trabajamos', 'programa', 'sobre-mi', 'testimonios', 'preguntas-frecuentes', 'contacto']
+const spySections = ['en-que-te-ayudo', 'programa', 'sobre-mi', 'testimonios', 'preguntas-frecuentes', 'contacto']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
