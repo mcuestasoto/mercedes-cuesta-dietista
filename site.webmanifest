@@ -4,8 +4,8 @@
   "description": "Acompañamiento online individual para mejorar tu alimentación, tus hábitos y tu composición corporal.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F4EF",
-  "theme_color": "#3F5C86",
+  "background_color": "#F5F4F1",
+  "theme_color": "#1F2B45",
   "icons": [
     {
       "src": "/assets/logo/icon-192.png",
