@@ -1297,6 +1297,21 @@ button:focus-visible {
 
 .legal-main .card-block a { color: var(--accent-text); }
 
+.legal-main .card-block ul {
+  margin: 0;
+  padding-left: 1.2em;
+  max-width: var(--prose-width);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.legal-main .legal-updated {
+  margin: -12px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
 .page-shell {
   min-height: 100vh;
   display: flex;
