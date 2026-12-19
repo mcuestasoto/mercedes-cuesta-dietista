@@ -1,43 +1,43 @@
-/* DM Sans autoalojada (subset latin, cubre áéíóúñü¿¡): 400, 500 y 600. */
+/* Poppins autoalojada (subset latin, cubre áéíóúñü¿¡€«»): 400, 600 y 700.
+   Identidad visual del 19/12/2026: Poppins + tinta y niebla. */
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/assets/fonts/dm-sans-400.woff2') format('woff2');
+  src: url('/assets/fonts/poppins-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/assets/fonts/dm-sans-500.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'DM Sans';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/assets/fonts/dm-sans-600.woff2') format('woff2');
+  src: url('/assets/fonts/poppins-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/poppins-700.woff2') format('woff2');
 }
 
 :root {
-  --bg: #F5F4EF;
-  --ink: #201B1A;
-  --muted: #55504C;
-  --line: #E4E1DA;
-  --accent: #6182AD;
-  /* Verde oliva oscurecido lo justo para leer como texto/borde sobre
-     --bg Y sobre --card (contra --card, el tono de marca original,
-     #697557, se quedaba en 4.28:1 — por debajo del 4.5:1 exigido). */
-  --accent-text: #3F5C86;
+  --bg: #F5F4F1;
+  --ink: #1C1B1A;
+  --muted: #5E5E5E;
+  --line: #D9DCDF;
+  --accent: #A9BCCB; /* niebla: solo decorativo, nunca texto */
+  /* Tinta (#1F2B45): color principal de marca, válido como texto y
+     borde sobre --bg y --card (12,8:1 sobre --bg). */
+  --accent-text: #1F2B45; /* tinta: color principal de marca */
   --card: #FFF;
-  --hdr-bg: #F5F4EF;
-  --footer-bg: #EDEBE5;
-  --footer-ink: #3E3A38;
-  --footer-line: #DAD6CE;
+  --hdr-bg: #F5F4F1;
+  --footer-bg: #ECEBE7;
+  --footer-ink: #3A3A3A;
+  --footer-line: #D9DCDF;
 
   --secpad: 64px;
   --container: 1280px;
@@ -47,20 +47,20 @@
   --header-height: 72px;
 
   /* CTA principal ("Quiero empezar", en header/hero/Programa/Contacto
-     y el flotante): un verde oscuro fijo, igual en claro y oscuro,
+     y el flotante): la tinta de marca fija, igual en claro y oscuro,
      como identidad de marca — no el --ink neutro que llevaba antes.
      El borde usa --accent: no aporta nada en claro (el propio relleno
      ya da 7.14:1 contra la página), pero es lo que mantiene el botón
      identificable en oscuro, donde el relleno por sí solo cae a
      2.21:1 contra --bg oscuro. */
-  --cta-bg: #3F5C86;
-  --cta-text: #F5F4EF;
+  --cta-bg: #1F2B45;
+  --cta-text: #FFF;
   --cta-border: var(--accent);
   --cta-hover-bg: color-mix(in srgb, var(--cta-bg) 80%, var(--accent) 20%);
   --cta-active-bg: color-mix(in srgb, var(--cta-bg) 65%, var(--accent) 35%);
 
   /* Acciones secundarias (Email, Instagram): misma altura, radio,
-     tipografía y padding que el CTA, pero sin competir con él — fondo claro, texto y borde en el verde de
+     tipografía y padding que el CTA, pero sin competir con él — fondo claro, texto y borde en la tinta de
      marca ya usado para texto en el resto de la web. */
   --btn-secondary-bg: #FFF;
   --btn-secondary-text: var(--ink);
@@ -79,7 +79,7 @@
   --space-7: 64px;
   --space-8: 96px;
 
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 
   color-scheme: light;
 }
@@ -130,10 +130,10 @@ a:hover { color: var(--accent-text); }
 
 a:focus-visible,
 button:focus-visible {
-  /* --accent (verde oliva de marca) da 2.55-2.84:1 sobre los fondos
+  /* --accent (niebla, color de apoyo) da ~1.8:1 sobre los fondos
      claros de la web, por debajo del 3:1 que exige WCAG 2.2 para
-     indicadores de foco. --accent-text (mismo verde, oscurecido) sí
-     cumple: 5.00-5.55:1 sobre esos mismos fondos. */
+     indicadores de foco. --accent-text (tinta) sí
+     cumple: ~12-14:1 sobre esos mismos fondos. */
   outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 4px;
@@ -367,7 +367,7 @@ button:focus-visible {
 }
 
 .section-heading h2 {
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(26px, 4.5vw, 34px);
   margin: 0;
   line-height: 1.2;
@@ -403,7 +403,7 @@ button:focus-visible {
   margin: 0;
 }
 
-.prose p.lede { font-weight: 500; }
+.prose p.lede { font-weight: 400; }
 
 /* Hero: dos columnas dentro del contenedor global, texto ~58% / foto
    ~42% (la foto acompaña, no domina la composición). */
@@ -429,7 +429,7 @@ button:focus-visible {
 }
 
 .hero__content h1 {
-  font-weight: 500;
+  font-weight: 700;
   font-size: clamp(30px, 8vw, 60px);
   margin: 0;
   line-height: 1.06;
@@ -437,10 +437,9 @@ button:focus-visible {
 }
 
 .hero__role {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent-text);
   margin: 0;
 }
@@ -587,7 +586,7 @@ button:focus-visible {
 }
 
 .card-block h3 {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 20px;
   margin: 0;
   letter-spacing: 0.01em;
@@ -614,7 +613,7 @@ button:focus-visible {
 }
 
 .card p:first-child {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 17px;
   color: var(--ink);
   margin: 0;
@@ -689,7 +688,7 @@ button:focus-visible {
 }
 
 .programa-process h3 {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 20px;
   margin: 0;
   letter-spacing: 0.01em;
@@ -736,7 +735,7 @@ button:focus-visible {
 }
 
 .process-horizontal__body p:first-child {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 17px;
   margin: 0;
   letter-spacing: 0.01em;
@@ -786,7 +785,7 @@ button:focus-visible {
 }
 
 .sobre-mi-row__formacion h3 {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 20px;
   margin: 0;
   letter-spacing: 0.01em;
@@ -799,7 +798,7 @@ button:focus-visible {
 
 .programa__highlight p {
   margin: 0;
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(19px, 1.4vw + 15px, 22px);
   line-height: 1.5;
   max-width: 62ch;
@@ -945,10 +944,9 @@ button:focus-visible {
 }
 
 .testimonial-card__topic {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--muted);
   margin: 0;
 }
@@ -1237,7 +1235,7 @@ button:focus-visible {
   padding: 6px 4px;
   margin: 0 0 0 -4px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
   text-decoration: none;
 }
@@ -1271,7 +1269,7 @@ button:focus-visible {
 }
 
 .legal-main h1 {
-  font-weight: 500;
+  font-weight: 700;
   font-size: clamp(26px, 4.5vw, 34px);
   margin: 0;
   line-height: 1.2;
@@ -1279,7 +1277,7 @@ button:focus-visible {
 }
 
 .legal-main .card-block h2 {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 20px;
   margin: 0;
   letter-spacing: 0.01em;
@@ -1338,16 +1336,15 @@ button:focus-visible {
 }
 
 .error-page__block .error-eyebrow {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent-text);
   margin: 0;
 }
 
 .error-page__block h1 {
-  font-weight: 500;
+  font-weight: 700;
   font-size: clamp(30px, 5.5vw, 44px);
   margin: 0;
   line-height: 1.15;
@@ -1412,7 +1409,7 @@ button:focus-visible {
 /* Identidad visual (dic. 2026): marca sin logotipo, nombre como texto,
    subrayado corto de marca y Sand claro en Programa y Contacto. */
 .nav__name {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 18px;
   letter-spacing: 0.02em;
   color: var(--ink);
@@ -1432,7 +1429,7 @@ button:focus-visible {
 
 /* Programa sobre azul niebla y Contacto en azul profundo como cierre:
    el azul de marca marca las dos partes clave de la página. */
-#programa { background: #E9EEF4; }
+#programa { background: #E4EAEF; }
 
 #programa .programa-summary { background: #FFF; }
 
@@ -1440,15 +1437,22 @@ button:focus-visible {
 
 #programa .card-block,
 #programa .process-horizontal__step,
-#programa .programa__highlight { border-top-color: #CDD6E2; }
+#programa .programa__highlight { border-top-color: var(--accent); }
 
-#contacto { background: #3F5C86; color: #F5F4EF; }
+#contacto { background: #1F2B45; color: #FFF; }
 
 #contacto .section-heading h2,
-#contacto .prose p { color: #F5F4EF; }
+#contacto .prose p { color: #FFF; }
 
-#contacto .button[data-whatsapp-link] { background: #FFF; color: #3F5C86; border-color: #FFF; }
+#contacto .button[data-whatsapp-link] { background: #FFF; color: #1F2B45; border-color: #FFF; }
 
-#contacto .button:not([data-whatsapp-link]) { background: transparent; color: #F5F4EF; border-color: #F5F4EF; }
+#contacto .button:not([data-whatsapp-link]) { background: transparent; color: #FFF; border-color: #FFF; }
 
-#contacto a:focus-visible { outline-color: #F5F4EF; }
+#contacto a:focus-visible { outline-color: #FFF; }
+
+/* Identidad del 19/12/2026: títulos principales en tinta. */
+.hero__content h1,
+.section-heading h2,
+.legal-main h1,
+.error-page__block h1 { color: var(--accent-text); }
+

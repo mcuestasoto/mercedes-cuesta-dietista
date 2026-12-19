@@ -81,4 +81,4 @@ El repositorio se publica como proyecto de portfolio para mostrar el desarrollo 
 
 El diseño, los textos y las imágenes pertenecen a Mercedes Cuesta y no están autorizados para su reutilización fuera de este contexto.
 
-La tipografía Montserrat se distribuye bajo la SIL Open Font License 1.1; el texto completo está en `assets/fonts/LICENSE-montserrat.txt`.
+La tipografía Poppins se distribuye bajo la SIL Open Font License 1.1; el texto completo está en `assets/fonts/LICENSE-poppins.txt`.
