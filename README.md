@@ -1,6 +1,6 @@
 # Mercedes Cuesta · Web profesional
 
-Sitio web profesional en producción para mi actividad como dietista online, desarrollado con HTML, CSS y JavaScript.
+Sitio web profesional en producción para mi actividad como dietista, desarrollado con HTML, CSS y JavaScript.
 
 🌐 **Demo:** https://mercedes-cuesta-dietista.vercel.app
 
