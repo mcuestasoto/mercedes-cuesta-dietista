@@ -208,13 +208,6 @@ button:focus-visible {
 .nav__brand:hover { opacity: 0.62; }
 .nav__brand:active { opacity: 0.4; }
 
-.nav__logo {
-  height: 100%;
-  width: auto;
-  flex: 0 0 auto;
-  object-fit: contain;
-}
-
 .nav__menu-wrap {
   display: flex;
   min-width: 0;
@@ -473,42 +466,12 @@ button:focus-visible {
   margin-top: 4px;
 }
 
-.hero__media {
-  min-width: 0;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.hero__media picture { display: block; width: 100%; max-width: 540px; }
-
-/* La foto ya es 4:5 de origen, igual que esta caja: object-fit:cover
-   no recorta nada real (encuadre intacto), solo evita que el navegador
-   deforme la imagen mientras carga. max-height es necesario (no
-   redundante): sin él, 540px de ancho da 675px de alto, y en portátiles
-   muy comunes (1366x768, 1280x720) la foto sobrepasa el viewport y su
-   parte baja queda cortada bajo el pliegue. Con el tope, en pantallas
-   bajas el ancho se reduce por debajo de 540 para mantener la foto
-   entera visible; en pantallas altas sigue llegando a 540. */
-.hero__image {
-  width: 100%;
-  height: auto;
-  display: block;
-  max-width: 540px;
-  max-height: 600px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border: none;
-  border-radius: 4px;
-}
-
 @media (max-width: 940px) {
   .hero__row { grid-template-columns: 1fr; gap: 32px; }
   .hero__content { max-width: 100%; }
   .hero__lede { max-width: 60ch; }
   .hero__actions { width: 100%; }
   .hero__actions .button { width: 100%; }
-  .hero__media { justify-content: flex-start; }
-  .hero__media picture { max-width: 100%; }
 }
 
 /* Composición específica para móvil: márgenes más ajustados, H1 más
@@ -518,12 +481,6 @@ button:focus-visible {
   .section--hero { padding-left: 22px; padding-right: 22px; }
 
   .hero__content h1 { font-size: clamp(38px, 10vw, 44px); }
-
-  /* max-height solo entra en juego por encima de ~430px de ancho (esta
-     franja "móvil" llega hasta 640px): a los anchos de teléfono
-     reales nunca se activa, pero evita una foto excesivamente alta
-     en una tablet estrecha. */
-  .hero__image { max-width: 100%; max-height: 500px; }
 }
 
 /* Buttons: un único sistema visual (relleno sólido) para toda la web.
@@ -640,12 +597,12 @@ button:focus-visible {
   text-wrap: pretty;
 }
 
-/* Programa: filas independientes a ancho completo (título+intro con
+/* Cómo trabajo: filas independientes a ancho completo (título+intro con
    "En resumen", Qué/Por qué 50/50, Proceso horizontal, frase final)
    en vez de dos grandes columnas ocupando toda la sección — así
    ninguna fila queda con contenido puesto solo para rellenar
    espacio. */
-.programa-intro-row {
+.como-trabajo-intro-row {
   display: grid;
   grid-template-columns: 1fr;
   align-items: start;
@@ -653,52 +610,52 @@ button:focus-visible {
 }
 
 @media (min-width: 1024px) {
-  .programa-intro-row { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 48px; }
+  .como-trabajo-intro-row { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 48px; }
 }
 
-.programa-intro-row__main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.como-trabajo-intro-row__main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 
 /* Ficha editorial discreta: fondo suave (el mismo --card de las
    tarjetas de Opiniones) para que se lea como un bloque propio en vez
    de texto suelto flotando en la columna derecha — sin sombras,
    iconos ni checks, así que sigue sin parecer una card comercial. */
-.programa-summary {
+.como-trabajo-summary {
   background: var(--card);
   border-top: none;
   padding: 28px 28px 8px;
   border-radius: var(--radius);
 }
 
-.programa-summary__list { display: flex; flex-direction: column; }
+.como-trabajo-summary__list { display: flex; flex-direction: column; }
 
-.programa-summary__item {
+.como-trabajo-summary__item {
   padding: 12px 0;
   border-top: 1px solid var(--line);
 }
 
-.programa-summary__item:first-child { border-top: none; padding-top: 0; }
+.como-trabajo-summary__item:first-child { border-top: none; padding-top: 0; }
 
-.programa-summary__item p:first-child {
+.como-trabajo-summary__item p:first-child {
   font-weight: 600;
   font-size: 16px;
   margin: 0;
   letter-spacing: 0.01em;
 }
 
-.programa-summary__item p:last-child:not(:first-child) {
+.como-trabajo-summary__item p:last-child:not(:first-child) {
   font-weight: 400;
   font-size: 15px;
   color: var(--ink);
   margin: 3px 0 0;
 }
 
-.programa-process {
+.como-trabajo-process {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.programa-process h3 {
+.como-trabajo-process h3 {
   font-weight: 600;
   font-size: 20px;
   margin: 0;
@@ -772,17 +729,20 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 1fr;
   align-items: start;
-  gap: 40px;
+  gap: 32px;
 }
 
-@media (min-width: 1024px) {
-  .sobre-mi-row {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: 64px;
-  }
+.sobre-mi-row__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
 
-  .sobre-mi-row__formacion .card-grid {
-    grid-template-columns: 1fr;
+@media (min-width: 900px) {
+  .sobre-mi-row {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 56px;
   }
 }
 
@@ -802,12 +762,12 @@ button:focus-visible {
   letter-spacing: 0.01em;
 }
 
-.programa__highlight {
+.como-trabajo__highlight {
   border-top: 1px solid var(--line);
   padding-top: 24px;
 }
 
-.programa__highlight p {
+.como-trabajo__highlight p {
   margin: 0;
   font-weight: 600;
   font-size: clamp(19px, 1.4vw + 15px, 22px);
@@ -1069,11 +1029,23 @@ button:focus-visible {
   .contact__actions .button { width: 100%; }
 }
 
-/* Bloque de Contacto: texto y botones apilados con aire entre ellos. */
+/* Bloque de Contacto: texto y botón apilados en móvil; en escritorio,
+   texto a la izquierda y botón a la derecha. */
 .contact__body {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .contact__body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .contact__actions { align-self: center; margin-top: 0; }
 }
 
 /* WhatsApp FAB: aparece/desaparece según el contexto de scroll (ver
@@ -1157,28 +1129,6 @@ button:focus-visible {
   gap: 16px;
 }
 
-.footer__logo {
-  height: 40px;
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  opacity: 0.85;
-  transition: opacity 180ms ease;
-}
-
-.footer__logo:hover { opacity: 1; }
-.footer__logo:active { opacity: 0.7; }
-
-/* Mismo motivo que en .footer__links/.footer__legal: fondo oscuro,
-   --accent-text no llega a 3:1 aquí. */
-.footer__logo:focus-visible { outline-color: var(--accent-text); }
-
-.footer__logo img {
-  height: 100%;
-  width: auto;
-  object-fit: contain;
-}
 
 .footer__credential {
   font-size: 13px;
@@ -1198,7 +1148,6 @@ button:focus-visible {
 @media (max-width: 480px) {
   .footer__top { flex-wrap: wrap; gap: 12px; }
   .footer__links { gap: 12px; }
-  .footer__logo { height: 32px; }
 }
 
 .footer__links a,
@@ -1451,21 +1400,21 @@ button:focus-visible {
   background: none;
 }
 
-/* Programa con fondo normal (el resumen es la caja niebla clara) y
+/* Cómo trabajo con fondo normal (el resumen es la caja niebla clara) y
    Contacto como único bloque niebla profunda de la página. */
-#programa {
+#como-trabajo {
   background: var(--bg);
 }
 
-#programa .programa-summary {
+#como-trabajo .como-trabajo-summary {
   background: var(--card);
 }
 
-#programa .process-horizontal__number { color: var(--accent-text); font-weight: 600; }
+#como-trabajo .process-horizontal__number { color: var(--accent-text); font-weight: 600; }
 
-#programa .card-block,
-#programa .process-horizontal__step,
-#programa .programa__highlight {
+#como-trabajo .card-block,
+#como-trabajo .process-horizontal__step,
+#como-trabajo .como-trabajo__highlight {
   border-top-color: var(--line);
 }
 
@@ -1516,10 +1465,10 @@ h1, h2, h3,
 .nav__name,
 .button,
 .card p:first-child,
-.programa-summary__item p:first-child,
+.como-trabajo-summary__item p:first-child,
 .process-horizontal__number,
 .process-horizontal__body p:first-child,
-.programa__highlight p,
+.como-trabajo__highlight p,
 .faq-item__question,
 .back-to-home,
 .hero__role,
@@ -1566,7 +1515,7 @@ h1, h2, h3,
 .faq-item:last-child { border-bottom: 1px solid var(--line); }
 
 /* Sobre mí: retrato (única foto de la web) */
-.sobre-mi__photo { margin: 0 0 8px; max-width: 320px; }
+.sobre-mi__photo { margin: 0; max-width: 320px; }
 .sobre-mi__photo img {
   width: 100%;
   height: auto;
@@ -1578,7 +1527,6 @@ h1, h2, h3,
 /* Contacto: el bloque niebla profunda de la página */
 
 #contacto .button:not([data-whatsapp-link]):hover { background: color-mix(in srgb, #FFF 12%, transparent); }
-#contacto .contact__link { color: #FFF; text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
 
 /* Enlaces de texto: niebla profunda y subrayados */
 .legal-main .card-block a,
@@ -1615,5 +1563,6 @@ h1, h2, h3,
     column-gap: 72px;
     align-items: start;
   }
-  .para-ti__aside { display: flex; flex-direction: column; gap: 16px; }
 }
+
+.para-ti__aside { display: flex; flex-direction: column; gap: 16px; }
