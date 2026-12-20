@@ -31,10 +31,11 @@
   <meta name="twitter:image:alt" content="Mercedes Cuesta, dietista online" />
 
   <link rel="icon" href="/assets/logo/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/logo/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#F5F4F1" />
+  <meta name="theme-color" content="#F5F3EF" />
 
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -160,7 +161,6 @@
   ]
 }</script>
 
-  <link rel="preload" as="image" fetchpriority="high" type="image/avif" imagesrcset="/assets/images/mercedes-hero-400.avif 400w, /assets/images/mercedes-hero-800.avif 800w, /assets/images/mercedes-hero-1200.avif 1200w, /assets/images/mercedes-hero-1237.avif 1237w" imagesizes="(max-width: 640px) 100vw, 540px" />
   <link rel="stylesheet" href="/styles/main.css" />
   <script defer src="/scripts/include.js"></script>
   <script defer src="/scripts/main.js"></script>
@@ -187,23 +187,6 @@
             <p class="hero__note">Primero hablamos y resuelvo tus dudas, sin compromiso.</p>
           </div>
 
-          <div class="hero__media">
-            <picture>
-              <source
-                type="image/avif"
-                srcset="/assets/images/mercedes-hero-400.avif 400w, /assets/images/mercedes-hero-800.avif 800w, /assets/images/mercedes-hero-1200.avif 1200w, /assets/images/mercedes-hero-1237.avif 1237w"
-                sizes="(max-width: 640px) 100vw, 540px" />
-              <source
-                type="image/webp"
-                srcset="/assets/images/mercedes-hero-400.webp 400w, /assets/images/mercedes-hero-800.webp 800w, /assets/images/mercedes-hero-1200.webp 1200w, /assets/images/mercedes-hero-1237.webp 1237w"
-                sizes="(max-width: 640px) 100vw, 540px" />
-              <img
-                src="/assets/images/mercedes-hero-800.jpg"
-                srcset="/assets/images/mercedes-hero-400.jpg 400w, /assets/images/mercedes-hero-800.jpg 800w, /assets/images/mercedes-hero-1200.jpg 1200w, /assets/images/mercedes-hero-1237.jpg 1237w"
-                sizes="(max-width: 640px) 100vw, 540px"
-                alt="Mercedes Cuesta" class="hero__image" width="800" height="1000" fetchpriority="high" decoding="async" />
-            </picture>
-          </div>
         </div>
       </div>
     </section>
@@ -397,6 +380,13 @@
 
         <div class="sobre-mi-row">
           <div class="prose">
+            <figure class="sobre-mi__photo">
+            <picture>
+              <source type="image/avif" srcset="/assets/images/mercedes-hero-400.avif 400w, /assets/images/mercedes-hero-800.avif 800w" sizes="(max-width: 640px) 100vw, 320px" />
+              <source type="image/webp" srcset="/assets/images/mercedes-hero-400.webp 400w, /assets/images/mercedes-hero-800.webp 800w" sizes="(max-width: 640px) 100vw, 320px" />
+              <img src="/assets/images/mercedes-hero-800.jpg" srcset="/assets/images/mercedes-hero-400.jpg 400w, /assets/images/mercedes-hero-800.jpg 800w" sizes="(max-width: 640px) 100vw, 320px" alt="Retrato de Mercedes Cuesta" width="800" height="1000" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
             <p class="lede">Soy Mercedes, dietista.</p>
             <p>Trabajo online con personas que quieren mejorar su alimentación, sus hábitos o su composición corporal.</p>
             <p>Mi interés por la alimentación nació de mi propia experiencia. Hace unos años empecé a cuidar más lo que comía y mi actividad física, y las ganas de entenderlo acabaron convirtiéndose en mi formación y en mi profesión.</p>
@@ -532,8 +522,8 @@
           <div class="contact__actions">
             <a class="button" data-whatsapp-link href="https://api.whatsapp.com/send?phone=34614821010&amp;text=Hola%2C%20Mercedes.%20Me%20interesa%20el%20programa%20de%2012%20semanas.%20Me%20gustar%C3%ADa%20trabajar%E2%80%A6" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp (se abre en una pestaña nueva)">Escríbeme por WhatsApp</a>
             <a class="button" href="mailto:mcuesta.dietista@gmail.com" aria-label="Enviar un correo a Mercedes Cuesta">Correo</a>
-            <a class="button" href="https://www.instagram.com/mcuestasoto/" target="_blank" rel="noopener noreferrer" aria-label="Ver el Instagram de Mercedes Cuesta (se abre en una pestaña nueva)">Instagram</a>
           </div>
+          <a class="contact__link" href="https://www.instagram.com/mcuestasoto/" target="_blank" rel="noopener noreferrer" aria-label="Ver el Instagram de Mercedes Cuesta (se abre en una pestaña nueva)">Instagram</a>
         </div>
       </div>
     </section>

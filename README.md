@@ -51,7 +51,7 @@ mercedes-cuesta-dietista/
 │   └── back-to-home.html
 ├── assets/
 │   ├── images/
-│   ├── fonts/        # Montserrat + licencia OFL
+│   ├── fonts/        # Poppins y Montserrat + licencias OFL
 │   └── logo/
 ├── pages/
 │   ├── aviso-legal.html

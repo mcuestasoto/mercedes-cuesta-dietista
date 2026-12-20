@@ -1,11 +1,13 @@
-/* Poppins autoalojada (subset latin, cubre áéíóúñü¿¡€«»): 400, 600 y 700.
-   Identidad visual del 19/12/2026: Poppins + tinta y niebla. */
+/* Fuentes autoalojadas (subset latin, cubre áéíóúñü¿¡€«»).
+   Identidad visual azul niebla (20/12/2026): Poppins 500 y 600 para
+   títulos, apartados, números y botones; Montserrat 400 y 600 para el
+   texto. Fuente maestra: Notion · Identidad visual. */
 @font-face {
   font-family: 'Poppins';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   font-display: swap;
-  src: url('/assets/fonts/poppins-400.woff2') format('woff2');
+  src: url('/assets/fonts/poppins-500.woff2') format('woff2');
 }
 
 @font-face {
@@ -17,27 +19,35 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
+  font-family: 'Montserrat';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('/assets/fonts/poppins-700.woff2') format('woff2');
+  src: url('/assets/fonts/montserrat-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/montserrat-600.woff2') format('woff2');
 }
 
 :root {
-  --bg: #F5F4F1;
-  --ink: #1C1B1A;
-  --muted: #5E5E5E;
-  --line: #D9DCDF;
-  --accent: #A9BCCB; /* niebla: solo decorativo, nunca texto */
-  /* Tinta (#1F2B45): color principal de marca, válido como texto y
-     borde sobre --bg y --card (12,8:1 sobre --bg). */
-  --accent-text: #1F2B45; /* tinta: color principal de marca */
-  --card: #FFF;
-  --hdr-bg: #F5F4F1;
-  --footer-bg: #ECEBE7;
-  --footer-ink: #3A3A3A;
-  --footer-line: #D9DCDF;
+  --bg: #F5F3EF;
+  --ink: #141414;
+  --muted: #6E6B66;
+  --line: #C9C5BE;
+  --accent: #C9D3DD; /* azul niebla: solo líneas y detalles, nunca texto */
+  /* Niebla profunda (#3E4C5A): color de marca, válido como texto y
+     borde sobre --bg y --card (7,9:1 sobre --bg). */
+  --accent-text: #3E4C5A; /* niebla profunda: color de marca */
+  --card: #E3E8EC; /* niebla clara: la única caja (texto siempre en tinta) */
+  --hdr-bg: #F5F3EF;
+  --footer-bg: #F5F3EF;
+  --footer-ink: #141414;
+  --footer-line: #C9C5BE;
 
   --secpad: 64px;
   --container: 1280px;
@@ -53,20 +63,20 @@
      ya da 7.14:1 contra la página), pero es lo que mantiene el botón
      identificable en oscuro, donde el relleno por sí solo cae a
      2.21:1 contra --bg oscuro. */
-  --cta-bg: #1F2B45;
+  --cta-bg: #3E4C5A;
   --cta-text: #FFF;
-  --cta-border: var(--accent);
+  --cta-border: #3E4C5A;
   --cta-hover-bg: color-mix(in srgb, var(--cta-bg) 80%, var(--accent) 20%);
   --cta-active-bg: color-mix(in srgb, var(--cta-bg) 65%, var(--accent) 35%);
 
   /* Acciones secundarias (Email, Instagram): misma altura, radio,
      tipografía y padding que el CTA, pero sin competir con él — fondo claro, texto y borde en la tinta de
      marca ya usado para texto en el resto de la web. */
-  --btn-secondary-bg: #FFF;
-  --btn-secondary-text: var(--ink);
-  --btn-secondary-border: #FFF;
-  --btn-secondary-hover-bg: color-mix(in srgb, #FFF 90%, var(--accent-text) 10%);
-  --btn-secondary-active-bg: color-mix(in srgb, #FFF 80%, var(--accent-text) 20%);
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: var(--accent-text);
+  --btn-secondary-border: var(--accent-text);
+  --btn-secondary-hover-bg: color-mix(in srgb, var(--bg) 88%, var(--accent-text) 12%);
+  --btn-secondary-active-bg: color-mix(in srgb, var(--bg) 78%, var(--accent-text) 22%);
 
   /* Escala de espaciado: todo margen/gap/padding de más de un valor
      suelto debería salir de aquí, no inventarse por sección. */
@@ -79,7 +89,8 @@
   --space-7: 64px;
   --space-8: 96px;
 
-  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-title: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 
   color-scheme: light;
 }
@@ -190,7 +201,7 @@ button:focus-visible {
 .nav__brand {
   display: flex;
   align-items: center;
-  height: 22px;
+  height: auto;
   transition: opacity 220ms ease;
 }
 
@@ -415,7 +426,7 @@ button:focus-visible {
 
 .hero__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 64px;
 }
@@ -426,21 +437,22 @@ button:focus-visible {
   align-items: flex-start;
   gap: 20px;
   min-width: 0;
+  max-width: 860px;
 }
 
 .hero__content h1 {
   font-weight: 700;
-  font-size: clamp(30px, 8vw, 60px);
+  font-size: clamp(40px, 7vw, 72px);
   margin: 0;
   line-height: 1.04;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 
 .hero__role {
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: var(--accent-text);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--muted);
   margin: 0;
 }
 
@@ -529,11 +541,11 @@ button:focus-visible {
    depender de una clase extra que se pueda olvidar al añadir uno
    nuevo. */
 .button {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 15px;
   min-height: 48px;
   padding: 14px 26px;
-  border-radius: 999px;
+  border-radius: 4px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -607,9 +619,8 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  /* Sin caja: se separa con una línea y espacio, como en Oner Active. */
   padding: 20px 0 0;
-  border-top: 2px solid var(--accent-text);
+  border-top: 1px solid var(--line);
 }
 
 .card p:first-child {
@@ -623,7 +634,7 @@ button:focus-visible {
 .card p:last-child {
   font-weight: 400;
   font-size: 17px;
-  color: var(--muted);
+  color: var(--ink);
   line-height: 1.65;
   margin: 0;
   text-wrap: pretty;
@@ -677,7 +688,7 @@ button:focus-visible {
 .programa-summary__item p:last-child:not(:first-child) {
   font-weight: 400;
   font-size: 15px;
-  color: var(--muted);
+  color: var(--ink);
   margin: 3px 0 0;
 }
 
@@ -722,7 +733,7 @@ button:focus-visible {
 }
 
 .process-horizontal__number {
-  font-weight: 400;
+  font-weight: 600;
   font-size: 22px;
   color: var(--accent-text);
   line-height: 1.3;
@@ -983,7 +994,13 @@ button:focus-visible {
 
 .faq-list { display: flex; flex-direction: column; }
 
-.faq-item { background: #FFF; border-radius: var(--radius); padding: 0 18px; margin-bottom: 10px; }
+.faq-item {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
 
 .faq-item__heading { margin: 0; font: inherit; }
 
@@ -994,7 +1011,7 @@ button:focus-visible {
   padding: 20px 0;
   cursor: pointer;
   font-family: var(--font-sans);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 17px;
   color: var(--ink);
   display: flex;
@@ -1114,7 +1131,7 @@ button:focus-visible {
 
 /* Footer */
 .footer {
-  background: var(--footer-bg);
+  background: var(--bg);
   padding: var(--secpad) var(--gutter);
   border-top: 1px solid var(--line);
 }
@@ -1406,53 +1423,159 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* Identidad visual (dic. 2026): marca sin logotipo, nombre como texto,
-   subrayado corto de marca y Sand claro en Programa y Contacto. */
+/* Marca sin logotipo: firma apilada «Mercedes / Cuesta» en Poppins. */
 .nav__name {
   font-weight: 600;
-  font-size: 18px;
-  letter-spacing: 0.02em;
+  font-size: 17px;
+  letter-spacing: -0.03em;
   color: var(--ink);
-  white-space: nowrap;
+  white-space: normal;
+  display: block;
+  line-height: 0.98;
 }
 
 .footer__credential a { color: inherit; text-decoration: none; }
 .footer__credential a:hover { color: var(--accent-text); }
 
 .brand-underline {
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-repeat: no-repeat;
-  background-size: 100% 0.09em;
-  background-position: 0 96%;
-  padding-bottom: 0.06em;
+  padding-bottom: 0;
+  background: none;
 }
 
-/* Programa sobre azul niebla y Contacto en azul profundo como cierre:
-   el azul de marca marca las dos partes clave de la página. */
-#programa { background: #E4EAEF; }
+/* Programa con fondo normal (el resumen es la caja niebla clara) y
+   Contacto como único bloque niebla profunda de la página. */
+#programa {
+  background: var(--bg);
+}
 
-#programa .programa-summary { background: #FFF; }
+#programa .programa-summary {
+  background: var(--card);
+}
 
 #programa .process-horizontal__number { color: var(--accent-text); font-weight: 600; }
 
 #programa .card-block,
 #programa .process-horizontal__step,
-#programa .programa__highlight { border-top-color: var(--accent); }
+#programa .programa__highlight {
+  border-top-color: var(--line);
+}
 
-#contacto { background: #1F2B45; color: #FFF; }
+#contacto {
+  background: var(--accent-text);
+  color: #FFF;
+}
 
 #contacto .section-heading h2,
-#contacto .prose p { color: #FFF; }
+#contacto .prose p {
+  color: #FFF;
+}
 
-#contacto .button[data-whatsapp-link] { background: #FFF; color: #1F2B45; border-color: #FFF; }
+#contacto .button[data-whatsapp-link] {
+  background: #FFF;
+  color: var(--ink);
+  border-color: #FFF;
+}
 
-#contacto .button:not([data-whatsapp-link]) { background: transparent; color: #FFF; border-color: #FFF; }
+#contacto .button:not([data-whatsapp-link]) {
+  background: transparent;
+  color: #FFF;
+  border-color: #FFF;
+}
 
-#contacto a:focus-visible { outline-color: #FFF; }
+#contacto a:focus-visible {
+  outline-color: #FFF;
+}
 
-/* Identidad del 19/12/2026: títulos principales en tinta. */
+/* Títulos principales en tinta (identidad azul niebla, 20/12/2026). */
 .hero__content h1,
 .section-heading h2,
 .legal-main h1,
-.error-page__block h1 { color: var(--accent-text); }
+.error-page__block h1 {
+  color: var(--ink);
+  font-weight: 600;
+}
 
+/* ============================================================
+   IDENTIDAD AZUL NIEBLA · 20/12/2026 (prevalece sobre lo anterior)
+   Poppins en títulos, apartados, números y botones; Montserrat en el
+   texto. Color de marca niebla profunda (#3E4C5A), azul niebla
+   (#C9D3DD) solo en la línea corta sobre los títulos de sección y
+   niebla clara (#E3E8EC) como única caja, siempre con texto en tinta.
+   Esquinas de 4 px, sin píldoras, sin subrayado decorativo.
+   ============================================================ */
+h1, h2, h3,
+.nav__name,
+.button,
+.card p:first-child,
+.programa-summary__item p:first-child,
+.process-horizontal__number,
+.process-horizontal__body p:first-child,
+.programa__highlight p,
+.faq-item__question,
+.back-to-home,
+.hero__role,
+.error-eyebrow { font-family: var(--font-title); }
+
+/* Firma apilada en la cabecera */
+
+/* Títulos en tinta, Poppins 600, sin subrayado de marca */
+
+/* Línea corta en azul niebla encima de cada título de sección */
+.section-heading h2::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: var(--accent);
+  margin-bottom: 16px;
+}
+#contacto .section-heading h2::before { background: var(--accent); }
+
+/* Portada tipográfica, sin foto: una sola columna */
+
+@media (max-width: 640px) {
+  .hero__content h1 { font-size: clamp(36px, 10vw, 44px); }
+}
+
+/* Botones: esquinas de 4 px, nada de píldoras */
+
+/* Ideas paralelas: línea fina, sin caja */
+
+.process-horizontal__body p:not(:first-child),
+.text-list li,
+.faq-item__answer p { color: var(--ink); }
+
+/* Programa: fondo normal; el resumen es la caja niebla clara */
+
+/* Opiniones en la caja niebla clara, todo el texto en tinta */
+
+.testimonial-card__topic,
+.testimonial-card__author { color: var(--ink); }
+
+/* Preguntas frecuentes: filas separadas por líneas, sin cajas */
+
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+
+/* Sobre mí: retrato (única foto de la web) */
+.sobre-mi__photo { margin: 0 0 8px; max-width: 320px; }
+.sobre-mi__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Contacto: el bloque niebla profunda de la página */
+
+#contacto .button:not([data-whatsapp-link]):hover { background: color-mix(in srgb, #FFF 12%, transparent); }
+#contacto .contact__link { color: #FFF; text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+
+/* Enlaces de texto: niebla profunda y subrayados */
+.legal-main .card-block a,
+.prose a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Pie: fondo cálido con línea fina */
+
+.footer__copy,
+.footer__legal a { color: var(--muted); }
