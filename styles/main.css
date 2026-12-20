@@ -645,6 +645,16 @@ button:focus-visible {
   margin-top: 3px;
 }
 
+.como-trabajo-summary__servicio {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--brand);
+}
+
+.como-trabajo-summary__servicio strong { font-weight: 600; }
+
 .como-trabajo-process {
   display: flex;
   flex-direction: column;
