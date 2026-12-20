@@ -19,6 +19,7 @@ La web incluye navegación responsive, componentes interactivos, páginas legale
 - **Accesibilidad:** HTML semántico, navegación por teclado, estados `focus-visible`, skip link, soporte de `prefers-reduced-motion` y atributos ARIA en los componentes interactivos.
 - **Responsive:** layouts adaptados a distintos tamaños de pantalla e imágenes responsive mediante `srcset` y `sizes`.
 - **Rendimiento:** imágenes en AVIF, WebP y JPEG, tipografía WOFF2 autoalojada y carga optimizada de recursos.
+- **Privacidad:** sin cookies. Las visitas se cuentan con Vercel Web Analytics, que no usa cookies ni identifica a nadie.
 - **SEO:** metadatos Open Graph y Twitter Card, datos estructurados JSON-LD, canonical, sitemap y `robots.txt`.
 - **Seguridad:** Content Security Policy, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y otras cabeceras configuradas en Vercel.
 - **Arquitectura:** partials compartidos para header, footer y navegación auxiliar, cargados mediante JavaScript para evitar duplicación entre páginas.
@@ -52,7 +53,7 @@ mercedes-cuesta-dietista/
 ├── assets/
 │   ├── images/
 │   ├── fonts/        # Poppins y Montserrat + licencias OFL
-│   └── logo/
+│   └── logo/         # favicon e iconos de la web
 ├── pages/
 │   ├── aviso-legal.html
 │   ├── privacidad.html
@@ -81,4 +82,4 @@ El repositorio se publica como proyecto de portfolio para mostrar el desarrollo 
 
 El diseño, los textos y las imágenes pertenecen a Mercedes Cuesta y no están autorizados para su reutilización fuera de este contexto.
 
-La tipografía Poppins se distribuye bajo la SIL Open Font License 1.1; el texto completo está en `assets/fonts/LICENSE-poppins.txt`.
+Las tipografías Poppins y Montserrat se distribuyen bajo la SIL Open Font License 1.1. Los textos completos están en `assets/fonts/LICENSE-poppins.txt` y `assets/fonts/LICENSE-montserrat.txt`.

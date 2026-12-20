@@ -12,7 +12,8 @@ const WHATSAPP_MESSAGE = 'Hola, Mercedes. Me interesan tus asesorías. Me gustar
 const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 document.querySelectorAll('[data-whatsapp-link]').forEach((el) => el.setAttribute('href', WHATSAPP_URL));
 
-/* Header height, kept in sync so sticky-scroll offsets stay accurate on wrap */
+/* Altura real de la cabecera, para que los saltos a cada sección no
+   queden tapados. Al bajar, la cabecera muestra una línea inferior. */
 const header = document.querySelector('[data-header]');
 const syncHeaderHeight = () => {
   if (!header) return;
@@ -23,6 +24,12 @@ window.addEventListener('resize', syncHeaderHeight);
 if ('ResizeObserver' in window && header) {
   new ResizeObserver(syncHeaderHeight).observe(header);
 }
+
+const syncHeaderLine = () => {
+  if (header) header.classList.toggle('is-scrolled', window.scrollY > 0);
+};
+syncHeaderLine();
+window.addEventListener('scroll', syncHeaderLine, { passive: true });
 
 /* Mobile menu */
 const toggle = document.querySelector('[data-nav-toggle]');
@@ -144,7 +151,7 @@ if (carouselViewport && carouselTrack) {
      (1/2/3 visibles): de ahi sale cuantas "posiciones" reales tiene el
      carrusel (total - visibles + 1), no el numero de testimonios. */
   const mqTablet = window.matchMedia('(min-width: 701px)');
-  const mqDesktop = window.matchMedia('(min-width: 1025px)');
+  const mqDesktop = window.matchMedia('(min-width: 1024px)');
   const visibleItems = () => (mqDesktop.matches ? 3 : mqTablet.matches ? 2 : 1);
   const positionCount = () => Math.max(1, slides.length - visibleItems() + 1);
 
