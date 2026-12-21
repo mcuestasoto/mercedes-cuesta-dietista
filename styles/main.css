@@ -232,7 +232,12 @@ button:focus-visible {
 }
 
 .nav__menu a.is-active,
-.nav__mobile-menu a.is-active { color: var(--brand); }
+.nav__mobile-menu a.is-active {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
 
 .nav__cta { flex-shrink: 0; }
 
@@ -1081,6 +1086,8 @@ button:focus-visible {
 }
 
 .whatsapp-fab.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+/* Con el menú móvil abierto ya hay un botón de WhatsApp: el flotante se oculta. */
+.menu-abierto .whatsapp-fab.is-visible { opacity: 0; pointer-events: none; }
 
 .whatsapp-fab:hover { background: var(--brand-hover); color: var(--white); }
 .whatsapp-fab:active { background: var(--brand-active); color: var(--white); }
