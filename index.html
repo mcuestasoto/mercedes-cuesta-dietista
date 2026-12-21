@@ -159,7 +159,6 @@
 
   <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles/main.css" />
-  <script defer src="/scripts/include.js"></script>
   <script defer src="/scripts/main.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -168,7 +167,42 @@
 <div class="page-shell">
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-  <div data-include="/partials/header.html"></div>
+  <!-- include /partials/header.html -->
+  <header class="site-header" data-header>
+    <div class="container nav">
+      <a href="/#inicio" class="nav__brand">
+        <span class="nav__name">Mercedes Cuesta <span class="nav__role">· Dietista</span></span>
+      </a>
+
+      <nav class="nav__menu-wrap" aria-label="Principal">
+        <ul class="nav__menu">
+          <li><a href="/#en-que-te-ayudo" data-nav-link>En qué te ayudo</a></li>
+          <li><a href="/#como-trabajo" data-nav-link>Cómo trabajo</a></li>
+          <li><a href="/#sobre-mi" data-nav-link>Sobre mí</a></li>
+          <li><a href="/#opiniones" data-nav-link>Opiniones</a></li>
+          <li><a href="/#preguntas-frecuentes" data-nav-link>Preguntas frecuentes</a></li>
+          <li><a href="/#contacto" data-nav-link>Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a class="button nav__cta" data-whatsapp-link href="https://api.whatsapp.com/send?phone=34614821010&amp;text=Hola%2C%20Mercedes.%20Me%20interesan%20tus%20asesor%C3%ADas.%20Me%20gustar%C3%ADa%20trabajar%E2%80%A6" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp (se abre en una pestaña nueva)">Escríbeme</a>
+
+      <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-controls="menu-movil" aria-expanded="false" data-nav-toggle>
+        <span class="nav__toggle-icon"><span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav id="menu-movil" class="nav__mobile-menu" aria-label="Principal (móvil)" data-mobile-menu>
+    <a href="/#en-que-te-ayudo" data-nav-link>En qué te ayudo</a>
+    <a href="/#como-trabajo" data-nav-link>Cómo trabajo</a>
+    <a href="/#sobre-mi" data-nav-link>Sobre mí</a>
+    <a href="/#opiniones" data-nav-link>Opiniones</a>
+    <a href="/#preguntas-frecuentes" data-nav-link>Preguntas frecuentes</a>
+    <a href="/#contacto" data-nav-link>Contacto</a>
+    <a class="button nav__mobile-cta" data-whatsapp-link href="https://api.whatsapp.com/send?phone=34614821010&amp;text=Hola%2C%20Mercedes.%20Me%20interesan%20tus%20asesor%C3%ADas.%20Me%20gustar%C3%ADa%20trabajar%E2%80%A6" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp (se abre en una pestaña nueva)">Escríbeme por WhatsApp</a>
+  </nav>
+  <!-- /include -->
 
   <main id="contenido-principal">
     <section id="inicio" class="section section--hero hero">
@@ -183,9 +217,9 @@
           <p class="hero__note">Primero hablamos y resuelvo tus dudas, sin compromiso.</p>
             <figure class="hero__photo">
               <picture>
-                <source type="image/avif" srcset="/assets/images/mercedes-hero-400.avif 400w, /assets/images/mercedes-hero-800.avif 800w" sizes="(max-width: 640px) 100vw, 420px" />
-                <source type="image/webp" srcset="/assets/images/mercedes-hero-400.webp 400w, /assets/images/mercedes-hero-800.webp 800w" sizes="(max-width: 640px) 100vw, 420px" />
-                <img src="/assets/images/mercedes-hero-800.jpg" srcset="/assets/images/mercedes-hero-400.jpg 400w, /assets/images/mercedes-hero-800.jpg 800w" sizes="(max-width: 640px) 100vw, 420px" alt="Retrato de Mercedes Cuesta" width="800" height="1000" fetchpriority="high" decoding="async" />
+                <source type="image/avif" srcset="/assets/images/mercedes-hero-400.avif 400w, /assets/images/mercedes-hero-600.avif 600w, /assets/images/mercedes-hero-800.avif 800w" sizes="(max-width: 1023px) 320px, 420px" />
+                <source type="image/webp" srcset="/assets/images/mercedes-hero-400.webp 400w, /assets/images/mercedes-hero-600.webp 600w, /assets/images/mercedes-hero-800.webp 800w" sizes="(max-width: 1023px) 320px, 420px" />
+                <img src="/assets/images/mercedes-hero-800.jpg" srcset="/assets/images/mercedes-hero-400.jpg 400w, /assets/images/mercedes-hero-600.jpg 600w, /assets/images/mercedes-hero-800.jpg 800w" sizes="(max-width: 1023px) 320px, 420px" alt="Retrato de Mercedes Cuesta" width="800" height="1000" fetchpriority="high" decoding="async" />
               </picture>
             </figure>
         </div>
@@ -317,7 +351,7 @@
               <span class="process-horizontal__number">05</span>
               <div class="process-horizontal__body">
                 <p>Siguientes pasos</p>
-                <p>Repasamos tu evolución y decidimos los siguientes pasos: seguir por tu cuenta o continuar con un seguimiento más espaciado.</p>
+                <p>Repasamos tu evolución y decidimos cómo seguir: por tu cuenta o con un seguimiento más espaciado.</p>
               </div>
             </div>
           </div>
@@ -403,12 +437,12 @@
         </div>
 
         <div class="testimonial-carousel__controls">
-          <button type="button" class="testimonial-carousel__arrow" data-carousel-prev aria-label="Testimonio anterior">
+          <button type="button" class="testimonial-carousel__arrow" data-carousel-prev aria-label="Opinión anterior">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" /></svg>
           </button>
           <div class="testimonial-carousel__progress" data-carousel-progress aria-hidden="true"></div>
-          <p class="sr-only" data-carousel-status aria-live="polite">Testimonio 1 de 6</p>
-          <button type="button" class="testimonial-carousel__arrow" data-carousel-next aria-label="Testimonio siguiente">
+          <p class="sr-only" data-carousel-status aria-live="polite">Opinión 1 de 4</p>
+          <button type="button" class="testimonial-carousel__arrow" data-carousel-next aria-label="Opinión siguiente">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" /></svg>
           </button>
         </div>
@@ -508,7 +542,32 @@
     </section>
   </main>
 
-  <div data-include="/partials/footer.html"></div>
+  <!-- include /partials/footer.html -->
+  <footer class="footer">
+    <a class="whatsapp-fab" data-whatsapp-link data-whatsapp-fab href="https://api.whatsapp.com/send?phone=34614821010&amp;text=Hola%2C%20Mercedes.%20Me%20interesan%20tus%20asesor%C3%ADas.%20Me%20gustar%C3%ADa%20trabajar%E2%80%A6" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp (se abre en una pestaña nueva)">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558 .064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.473.205.842.326 1.129.418.475.152.904.13 1.246.079.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" /></svg>
+    </a>
+
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__credential"><a href="/#inicio">Mercedes Cuesta · Dietista</a></p>
+        <ul class="footer__links">
+          <li><a data-whatsapp-link href="https://api.whatsapp.com/send?phone=34614821010&amp;text=Hola%2C%20Mercedes.%20Me%20interesan%20tus%20asesor%C3%ADas.%20Me%20gustar%C3%ADa%20trabajar%E2%80%A6" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (se abre en una pestaña nueva)">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/mcuestasoto/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (se abre en una pestaña nueva)">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="footer__divider"></div>
+      <div class="footer__bottom">
+        <ul class="footer__legal">
+          <li><a href="/pages/aviso-legal.html">Aviso legal</a></li>
+          <li><a href="/pages/privacidad.html">Privacidad</a></li>
+          <li><a href="/pages/cookies.html">Cookies</a></li>
+        </ul>
+        <p class="footer__copy">© 2026 Mercedes Cuesta</p>
+      </div>
+    </div>
+  </footer>
+  <!-- /include -->
 </div>
 </body>
 </html>

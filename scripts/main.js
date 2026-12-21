@@ -1,5 +1,5 @@
-/* Header/Footer are loaded asynchronously by include.js; wait for them
-   before querying anything that lives inside those partials. */
+/* La cabecera y el pie ya vienen escritos en el HTML (tools/sync-partials.mjs).
+   Se mantiene la promesa por si alguna página los cargara más tarde. */
 (window.partialsReady || Promise.resolve()).then(() => {
 
 /* Fuente única para el enlace de WhatsApp: header, hero, flotante,
@@ -180,7 +180,7 @@ if (carouselViewport && carouselTrack) {
      para mantenerlo sincronizado también con el swipe manual. */
   const renderState = (index) => {
     buildProgress();
-    if (status) status.textContent = `Testimonio ${index + 1} de ${slides.length}`;
+    if (status) status.textContent = `Opinión ${index + 1} de ${slides.length}`;
     lines.forEach((line, i) => line.classList.toggle('is-active', i === index));
     if (prevButton) prevButton.disabled = index <= 0;
     if (nextButton) nextButton.disabled = index >= positionCount() - 1;

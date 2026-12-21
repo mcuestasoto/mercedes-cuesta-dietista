@@ -22,7 +22,7 @@ La web incluye navegación responsive, componentes interactivos, páginas legale
 - **Privacidad:** sin cookies. Las visitas se cuentan con Vercel Web Analytics, que no usa cookies ni identifica a nadie.
 - **SEO:** metadatos Open Graph y Twitter Card, datos estructurados JSON-LD, canonical, sitemap y `robots.txt`.
 - **Seguridad:** Content Security Policy, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y otras cabeceras configuradas en Vercel.
-- **Arquitectura:** partials compartidos para header, footer y navegación auxiliar, cargados mediante JavaScript para evitar duplicación entre páginas.
+- **Arquitectura:** header, footer y navegación auxiliar con una única fuente en `partials/`, copiados en cada página por `tools/sync-partials.mjs`. Llegan ya escritos en el HTML (sin saltos de diseño al cargar y visibles sin JavaScript) y el CI comprueba que no se desincronizan.
 - **Calidad de código:** ESLint, Stylelint y html-validate integrados en GitHub Actions.
 
 ## Stack
@@ -44,8 +44,9 @@ mercedes-cuesta-dietista/
 ├── styles/
 │   └── main.css
 ├── scripts/
-│   ├── include.js
 │   └── main.js
+├── tools/
+│   └── sync-partials.mjs  # copia partials/ en cada página
 ├── partials/
 │   ├── header.html
 │   ├── footer.html
@@ -74,7 +75,7 @@ npm run lint
 npm run serve
 ```
 
-El proyecto utiliza `fetch()` para cargar elementos compartidos, por lo que debe servirse mediante un servidor local en lugar de abrir `index.html` directamente con `file://`.
+Tras modificar cualquier archivo de `partials/`, ejecuta `npm run partials` para actualizar todas las páginas. `npm run lint` falla si alguna página ha quedado desactualizada.
 
 ## Sobre el contenido
 
