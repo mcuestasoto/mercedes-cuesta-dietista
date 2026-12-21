@@ -95,7 +95,7 @@ allNavLinks.forEach((link) => {
 });
 
 /* Active section highlighting */
-const spySections = ['en-que-te-ayudo', 'como-trabajo', 'sobre-mi', 'testimonios', 'preguntas-frecuentes', 'contacto']
+const spySections = ['en-que-te-ayudo', 'como-trabajo', 'sobre-mi', 'opiniones', 'preguntas-frecuentes', 'contacto']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
