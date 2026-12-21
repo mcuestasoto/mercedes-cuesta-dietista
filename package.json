@@ -4,10 +4,12 @@
   "type": "module",
   "description": "Sitio web profesional de Mercedes Cuesta, dietista. HTML, CSS y JavaScript sin frameworks ni paso de build.",
   "scripts": {
-    "lint:js": "eslint scripts/",
+    "partials": "node tools/sync-partials.mjs",
+    "partials:check": "node tools/sync-partials.mjs --check",
+    "lint:js": "eslint scripts/ tools/",
     "lint:css": "stylelint \"styles/**/*.css\"",
     "lint:html": "html-validate \"*.html\" \"pages/*.html\" \"partials/*.html\"",
-    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint": "npm run partials:check && npm run lint:js && npm run lint:css && npm run lint:html",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {
