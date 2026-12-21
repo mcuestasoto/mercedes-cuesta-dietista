@@ -555,21 +555,44 @@ button:focus-visible {
   .hero__content h1 { font-size: clamp(36px, 10vw, 44px); }
 }
 
+.hero__photo {
+  margin: 12px 0 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.hero__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
 @media (min-width: 1024px) {
   .hero__content {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    column-gap: 72px;
-    align-items: end;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 80px;
+    row-gap: 20px;
+    align-items: start;
     max-width: none;
   }
 
-  .hero__role { grid-column: 1 / -1; }
-  .hero__content h1 { grid-column: 1; grid-row: 2 / span 3; align-self: end; }
-
+  .hero__role,
+  .hero__content h1,
   .hero__lede,
   .hero__actions,
-  .hero__note { grid-column: 2; }
+  .hero__note { grid-column: 1; }
+
+  .hero__photo {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    max-width: 420px;
+    justify-self: end;
+    margin: 0;
+  }
 }
 
 /* ¿Te suena alguna de estas situaciones? */
@@ -732,26 +755,6 @@ button:focus-visible {
   grid-template-columns: 1fr;
   align-items: start;
   gap: 32px;
-}
-
-@media (min-width: 900px) {
-  .sobre-mi-row {
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 56px;
-  }
-}
-
-.sobre-mi__photo {
-  margin: 0;
-  max-width: 320px;
-}
-
-.sobre-mi__photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius);
 }
 
 .sobre-mi-row__texto {
