@@ -183,6 +183,7 @@ button:focus-visible {
 .nav__brand {
   display: flex;
   align-items: center;
+  padding: 12px 0;
   transition: opacity 220ms ease;
 }
 
@@ -223,6 +224,8 @@ button:focus-visible {
 }
 
 .nav__menu a {
+  display: inline-block;
+  padding: 12px 0;
   font-size: 14px;
   white-space: nowrap;
   transition: color 200ms ease;
@@ -555,21 +558,44 @@ button:focus-visible {
   .hero__content h1 { font-size: clamp(36px, 10vw, 44px); }
 }
 
+.hero__photo {
+  margin: 12px 0 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.hero__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
 @media (min-width: 1024px) {
   .hero__content {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    column-gap: 72px;
-    align-items: end;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 80px;
+    row-gap: 20px;
+    align-items: start;
     max-width: none;
   }
 
-  .hero__role { grid-column: 1 / -1; }
-  .hero__content h1 { grid-column: 1; grid-row: 2 / span 3; align-self: end; }
-
+  .hero__role,
+  .hero__content h1,
   .hero__lede,
   .hero__actions,
-  .hero__note { grid-column: 2; }
+  .hero__note { grid-column: 1; }
+
+  .hero__photo {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    max-width: 420px;
+    justify-self: end;
+    margin: 0;
+  }
 }
 
 /* ¿Te suena alguna de estas situaciones? */
@@ -595,25 +621,10 @@ button:focus-visible {
 }
 
 /* Cómo trabajo */
-.como-trabajo-intro-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-  gap: 32px;
-}
-
-@media (min-width: 1024px) {
-  .como-trabajo-intro-row {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: 48px;
-  }
-}
-
-.como-trabajo-intro-row__main {
+.como-trabajo-intro {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  min-width: 0;
 }
 
 /* «Qué incluye»: la caja niebla clara */
@@ -643,6 +654,28 @@ button:focus-visible {
 .como-trabajo-summary__item p:last-child:not(:first-child) {
   font-size: 15px;
   margin-top: 3px;
+}
+
+/* En escritorio, la ficha se lee en horizontal: cuatro columnas. */
+@media (min-width: 900px) {
+  .como-trabajo-summary { padding: 28px 32px 8px; }
+
+  .como-trabajo-summary h3 { margin-bottom: 20px; }
+
+  .como-trabajo-summary__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .como-trabajo-summary__item,
+  .como-trabajo-summary__item:first-child {
+    padding: 0 0 0 16px;
+    border-top: none;
+    border-left: 1px solid var(--line);
+  }
+
+  .como-trabajo-summary__servicio { margin-top: 24px; }
 }
 
 .como-trabajo-summary__servicio {
@@ -734,31 +767,23 @@ button:focus-visible {
   gap: 32px;
 }
 
-@media (min-width: 900px) {
-  .sobre-mi-row {
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 56px;
-  }
-}
-
-.sobre-mi__photo {
-  margin: 0;
-  max-width: 320px;
-}
-
-.sobre-mi__photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius);
-}
-
 .sobre-mi-row__texto {
   display: flex;
   flex-direction: column;
   gap: 40px;
   min-width: 0;
+}
+
+/* En escritorio, el texto a la izquierda y la formación a la derecha. */
+@media (min-width: 1024px) {
+  .sobre-mi-row__texto {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+
+  .sobre-mi-row__formacion .card-grid { grid-template-columns: 1fr; }
 }
 
 .sobre-mi-row__formacion {
@@ -1057,7 +1082,11 @@ button:focus-visible {
   margin: 0;
 }
 
-.footer__credential a { color: inherit; }
+.footer__credential a {
+  display: inline-block;
+  padding: 4px 0;
+  color: inherit;
+}
 .footer__credential a:hover { color: var(--brand); }
 
 .footer__links,
@@ -1073,7 +1102,11 @@ button:focus-visible {
 .footer__legal { gap: 20px; }
 
 .footer__links a,
-.footer__legal a { transition: color 200ms ease; }
+.footer__legal a {
+  display: inline-block;
+  padding: 6px 0;
+  transition: color 200ms ease;
+}
 
 .footer__links a { font-size: 14px; }
 

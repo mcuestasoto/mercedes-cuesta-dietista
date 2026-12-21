@@ -18,7 +18,6 @@
   <meta property="og:url" content="https://mercedes-cuesta-dietista.vercel.app/" />
   <meta property="og:site_name" content="Mercedes Cuesta" />
   <meta property="og:image" content="https://mercedes-cuesta-dietista.vercel.app/assets/images/og-mercedes-cuesta.png?v=2" />
-  <meta property="og:image:secure_url" content="https://mercedes-cuesta-dietista.vercel.app/assets/images/og-mercedes-cuesta.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -87,6 +86,20 @@
           "credentialCategory": "Antropometrista ISAK nivel 1"
         }
       ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://mercedes-cuesta-dietista.vercel.app/#servicio",
+      "name": "Mercedes Cuesta · Dietista",
+      "description": "Acompañamiento individual en alimentación, hábitos y composición corporal, con un plan personalizado, seguimiento y ajustes.",
+      "url": "https://mercedes-cuesta-dietista.vercel.app/",
+      "image": "https://mercedes-cuesta-dietista.vercel.app/assets/images/og-mercedes-cuesta.png",
+      "telephone": "+34614821010",
+      "areaServed": "ES",
+      "availableLanguage": "es",
+      "founder": {
+        "@id": "https://mercedes-cuesta-dietista.vercel.app/#mercedes-cuesta"
+      }
     },
     {
       "@type": "FAQPage",
@@ -169,6 +182,13 @@
             <a class="button" href="#como-trabajo">Cómo trabajo</a>
           </div>
           <p class="hero__note">Primero hablamos y resuelvo tus dudas, sin compromiso.</p>
+            <figure class="hero__photo">
+              <picture>
+                <source type="image/avif" srcset="/assets/images/mercedes-hero-400.avif 400w, /assets/images/mercedes-hero-800.avif 800w" sizes="(max-width: 640px) 100vw, 420px" />
+                <source type="image/webp" srcset="/assets/images/mercedes-hero-400.webp 400w, /assets/images/mercedes-hero-800.webp 800w" sizes="(max-width: 640px) 100vw, 420px" />
+                <img src="/assets/images/mercedes-hero-800.jpg" srcset="/assets/images/mercedes-hero-400.jpg 400w, /assets/images/mercedes-hero-800.jpg 800w" sizes="(max-width: 640px) 100vw, 420px" alt="Retrato de Mercedes Cuesta" width="800" height="1000" fetchpriority="high" decoding="async" />
+              </picture>
+            </figure>
         </div>
       </div>
     </section>
@@ -214,13 +234,11 @@
 
     <section id="como-trabajo" class="section">
       <div class="container">
-        <div class="como-trabajo-intro-row">
-          <div class="como-trabajo-intro-row__main">
-            <div class="section-heading"><h2>Cómo trabajo</h2></div>
+        <div class="como-trabajo-intro">
+          <div class="section-heading"><h2>Cómo trabajo</h2></div>
 
-            <div class="prose">
-              <p>Un plan solo sirve si puedes aplicarlo. Por eso no me limito a dártelo: vemos cómo funciona en tu día a día y lo ajustamos por el camino, poco a poco.</p>
-            </div>
+          <div class="prose">
+            <p>Un plan solo sirve si puedes aplicarlo. Por eso no me limito a dártelo: vemos cómo funciona en tu día a día y lo ajustamos por el camino, poco a poco.</p>
           </div>
 
           <div class="como-trabajo-summary card-block">
@@ -239,8 +257,8 @@
                 <p>incluida la inicial</p>
               </div>
               <div class="como-trabajo-summary__item">
-                <p>Soporte por WhatsApp</p>
-                <p>para dudas breves</p>
+                <p>Dudas por WhatsApp</p>
+                <p>entre un seguimiento y otro</p>
               </div>
             </div>
             <p class="como-trabajo-summary__servicio">100 % online. Te envío el dosier con toda la información por WhatsApp.</p>
@@ -299,14 +317,6 @@
         <div class="section-heading"><h2>Sobre mí</h2></div>
 
         <div class="sobre-mi-row">
-          <figure class="sobre-mi__photo">
-            <picture>
-              <source type="image/avif" srcset="/assets/images/mercedes-hero-400.avif 400w, /assets/images/mercedes-hero-800.avif 800w" sizes="(max-width: 640px) 100vw, 320px" />
-              <source type="image/webp" srcset="/assets/images/mercedes-hero-400.webp 400w, /assets/images/mercedes-hero-800.webp 800w" sizes="(max-width: 640px) 100vw, 320px" />
-              <img src="/assets/images/mercedes-hero-800.jpg" srcset="/assets/images/mercedes-hero-400.jpg 400w, /assets/images/mercedes-hero-800.jpg 800w" sizes="(max-width: 640px) 100vw, 320px" alt="Retrato de Mercedes Cuesta" width="800" height="1000" loading="lazy" decoding="async" />
-            </picture>
-          </figure>
-
           <div class="sobre-mi-row__texto">
             <div class="prose">
               <p class="lede">Soy Mercedes, dietista.</p>
@@ -354,20 +364,6 @@
                 <p class="testimonial-card__topic">Entrenamiento</p>
                 <p class="testimonial-card__quote">Me ayudó a entender cómo prepararme para comer según mis entrenamientos diarios y entendí un poco más de nutrición.</p>
                 <p class="testimonial-card__author">— David</p>
-              </article>
-            </li>
-            <li class="testimonial-carousel__slide">
-              <article class="testimonial-card">
-                <p class="testimonial-card__topic">Disfrutar de la comida</p>
-                <p class="testimonial-card__quote">Me llegó mucho el hecho de hacer consciencia antes, durante y después de comer y quitar etiquetas para poder disfrutar de la comida cuando así lo decida.</p>
-                <p class="testimonial-card__author">— Cliente</p>
-              </article>
-            </li>
-            <li class="testimonial-carousel__slide">
-              <article class="testimonial-card">
-                <p class="testimonial-card__topic">Hábitos</p>
-                <p class="testimonial-card__quote">Aprendí a comer mejor sin pasar hambre ni tener que renunciar a los alimentos que me gustan. Para mí, lo más importante fue entender que no se trata de hacer una dieta durante un tiempo, sino de aprender a mantener unos hábitos saludables.</p>
-                <p class="testimonial-card__author">— Cliente</p>
               </article>
             </li>
             <li class="testimonial-carousel__slide">
@@ -478,11 +474,10 @@
 
     <section id="contacto" class="section">
       <div class="container">
-        <div class="section-heading"><h2>Contacto</h2></div>
+        <div class="section-heading"><h2>¿Hablamos?</h2></div>
 
         <div class="contact__body">
           <div class="prose">
-            <p class="lede">¿Hablamos?</p>
             <p>Escríbeme y te cuento cómo puedo ayudarte.</p>
             <p>No hace falta que me envíes informes ni analíticas. Con unas líneas es suficiente.</p>
           </div>
