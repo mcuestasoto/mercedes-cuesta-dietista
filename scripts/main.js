@@ -252,56 +252,24 @@ if (carouselViewport && carouselTrack) {
   update();
 }
 
-/* WhatsApp floating button visibility: nunca en páginas legales/404
-   (ya usan el mismo main.js, así que se detectan por su <main
-   class="legal-main"> compartido, en vez de duplicar lógica por
-   página). En la Home: oculto mientras el CTA del hero está visible;
-   visible en el resto, incluida Contacto (que tiene su propio "Quiero
-   empezar", pero eso no debe apagar el flotante); oculto de nuevo en
-   cuanto el footer entra en el viewport.
-
-   Contacto es más corto que la mayoría de pantallas, así que en
-   muchas resoluciones de escritorio el footer ya asoma por debajo
-   mientras Contacto sigue siendo el contenido principal en pantalla
-   — si solo mirásemos "¿el footer intersecta?" el flotante se
-   apagaría antes de tiempo. Por eso se observan los tres puntos
-   (hero, Contacto y footer): mientras Contacto siga total o
-   parcialmente visible, el footer asomando no cuenta todavía. */
+/* Botón flotante de WhatsApp: nunca en páginas legales/404 (se
+   detectan por su <main class="legal-main">). En la Home solo aparece
+   cuando no hay ningún otro botón de WhatsApp a la vista: se oculta
+   mientras se ve el botón de la portada, el de «¿Hablamos?» o el pie,
+   para no duplicar botones ni tapar el de Contacto. */
 const fab = document.querySelector('[data-whatsapp-fab]');
 const heroCta = document.querySelector('.hero__actions [data-whatsapp-link]');
-const contactoEl = document.getElementById('contacto');
+const contactoCta = document.querySelector('#contacto [data-whatsapp-link]');
 const footerEl = document.querySelector('.footer');
 
-if (fab && !document.querySelector('.legal-main') && heroCta && contactoEl && footerEl && 'IntersectionObserver' in window) {
-  let heroVisible = true;
-  let contactoVisible = false;
-  let footerVisible = false;
-
-  const render = () => {
-    const shouldShow = !heroVisible && (contactoVisible || !footerVisible);
-    fab.classList.toggle('is-visible', shouldShow);
-  };
-
-  new IntersectionObserver((entries) => {
-    heroVisible = entries[0].isIntersecting;
+if (fab && !document.querySelector('.legal-main') && heroCta && contactoCta && footerEl && 'IntersectionObserver' in window) {
+  const visible = new Map([[heroCta, true], [contactoCta, false], [footerEl, false]]);
+  const render = () => fab.classList.toggle('is-visible', ![...visible.values()].some(Boolean));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
     render();
-  }).observe(heroCta);
-
-  new IntersectionObserver((entries) => {
-    const entry = entries[0];
-    /* No basta con "intersecta": en páginas altas, el final de
-       Contacto queda a la vista junto al footer entero (footer más
-       corto que la pantalla), y eso no debe contarse como "seguimos
-       en Contacto" — solo cuenta si su borde superior sigue cerca de
-       la parte de arriba de la pantalla. */
-    contactoVisible = entry.isIntersecting && entry.boundingClientRect.top > -(window.innerHeight * 0.15);
-    render();
-  }).observe(contactoEl);
-
-  new IntersectionObserver((entries) => {
-    footerVisible = entries[0].isIntersecting;
-    render();
-  }).observe(footerEl);
+  });
+  visible.forEach((_, el) => observer.observe(el));
 }
 
 });
