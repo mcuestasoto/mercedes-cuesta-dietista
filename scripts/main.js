@@ -106,6 +106,10 @@ if (spySections.length) {
     spySections.forEach((section) => {
       if (section.getBoundingClientRect().top <= line) current = section.id;
     });
+    /* Al final de la página, Contacto no llega a subir hasta la línea:
+       se marca igualmente porque es lo último que se ve. */
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = spySections[spySections.length - 1].id;
     allNavLinks.forEach((link) => {
       const isActive = link.getAttribute('href') === `/#${current}`;
       link.classList.toggle('is-active', isActive);
