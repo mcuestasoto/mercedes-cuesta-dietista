@@ -54,7 +54,7 @@ const unlockScroll = () => {
   document.body.style.top = '';
   document.body.style.left = '';
   document.body.style.right = '';
-  window.scrollTo(0, scrollLockY);
+  window.scrollTo({ top: scrollLockY, behavior: 'instant' });
 };
 
 const openMenu = () => {
@@ -63,6 +63,7 @@ const openMenu = () => {
   toggle.classList.add('is-open');
   toggle.setAttribute('aria-expanded', 'true');
   toggle.setAttribute('aria-label', 'Cerrar menú');
+  document.body.classList.add('menu-abierto');
   lockScroll();
 };
 
@@ -72,6 +73,7 @@ const closeMenu = () => {
   toggle.classList.remove('is-open');
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-label', 'Abrir menú');
+  document.body.classList.remove('menu-abierto');
   unlockScroll();
 };
 
@@ -101,6 +103,9 @@ const spySections = ['en-que-te-ayudo', 'como-trabajo', 'sobre-mi', 'opiniones',
 
 if (spySections.length) {
   const updateActiveSection = () => {
+    /* Con el menú móvil abierto, la página está bloqueada y su posición
+       no es la real: se mantiene la sección marcada hasta cerrarlo. */
+    if (document.body.classList.contains('menu-abierto')) return;
     const line = window.innerHeight * 0.3;
     let current = '';
     spySections.forEach((section) => {
