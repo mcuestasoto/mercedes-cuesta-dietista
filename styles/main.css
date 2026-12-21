@@ -482,13 +482,13 @@ button:focus-visible {
   margin: 0;
 }
 
-.card p:first-child {
+.card p:first-of-type {
   font-family: var(--font-title);
   font-weight: 600;
   letter-spacing: 0.01em;
 }
 
-.card p:last-child:not(:first-child) {
+.card p:last-child:not(:first-of-type) {
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -504,14 +504,6 @@ button:focus-visible {
   gap: 20px;
   min-width: 0;
   max-width: 860px;
-}
-
-.hero__role {
-  font-family: var(--font-title);
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--muted);
-  margin: 0;
 }
 
 .hero__content h1 {
@@ -583,7 +575,6 @@ button:focus-visible {
     max-width: none;
   }
 
-  .hero__role,
   .hero__content h1,
   .hero__lede,
   .hero__actions,
@@ -591,7 +582,7 @@ button:focus-visible {
 
   .hero__photo {
     grid-column: 2;
-    grid-row: 1 / span 5;
+    grid-row: 1 / span 4;
     max-width: 420px;
     justify-self: end;
     margin: 0;
@@ -669,6 +660,7 @@ button:focus-visible {
   align-items: start;
 }
 
+.card .icon,
 .programa__item .icon,
 .formacion__item .icon {
   width: 24px;
@@ -936,12 +928,6 @@ button:focus-visible {
 }
 
 .testimonial-card p { margin: 0; }
-
-.testimonial-card__topic {
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-}
 
 .testimonial-card__quote {
   font-size: 17px;
