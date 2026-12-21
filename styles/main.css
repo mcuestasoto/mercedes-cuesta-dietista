@@ -540,20 +540,21 @@ button:focus-visible {
 @media (max-width: 940px) {
   .hero__content { max-width: 100%; }
   .hero__lede { max-width: 60ch; }
-
-  .hero__actions,
-  .hero__actions .button { width: 100%; }
 }
 
 @media (max-width: 640px) {
+  .hero__actions,
+  .hero__actions .button { width: 100%; }
   .section--hero { padding-left: 22px; padding-right: 22px; }
   .hero__content h1 { font-size: clamp(36px, 10vw, 44px); }
+  /* En el móvil, la foto ocupa el mismo ancho que los botones. */
+  .hero__photo { max-width: none; }
 }
 
 .hero__photo {
   margin: 12px 0 0;
   width: 100%;
-  max-width: 320px;
+  max-width: 420px;
 }
 
 .hero__photo img {
