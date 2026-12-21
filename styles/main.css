@@ -448,7 +448,7 @@ button:focus-visible {
 
 .card-block h3,
 .como-trabajo-process h3,
-.sobre-mi-row__formacion h3 {
+.formacion h3 {
   font-weight: 600;
   font-size: 20px;
   letter-spacing: 0.01em;
@@ -627,63 +627,91 @@ button:focus-visible {
   gap: 24px;
 }
 
-/* «Qué incluye»: la caja niebla clara */
-.como-trabajo-summary {
+/* Ficha del programa: la caja niebla clara */
+.programa {
   background: var(--card);
-  border-top: none;
-  padding: 28px 28px 8px;
   border-radius: var(--radius);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.como-trabajo-summary__item {
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
+.programa__cabecera h3 {
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  margin: 0;
 }
 
-.como-trabajo-summary__item:first-child { border-top: none; padding-top: 0; }
+.programa__subtitulo {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--brand);
+  margin: 4px 0 0;
+}
 
-.como-trabajo-summary__item p { margin: 0; }
+.programa__lista,
+.formacion__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
 
-.como-trabajo-summary__item p:first-child {
+.programa__item,
+.formacion__item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+}
+
+.programa__item .icon,
+.formacion__item .icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.programa__item p,
+.formacion__item p { margin: 0; }
+
+.programa__item p:first-child,
+.formacion__item p:first-child {
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 17px;
   letter-spacing: 0.01em;
 }
 
-.como-trabajo-summary__item p:last-child:not(:first-child) {
+.programa__item p:last-child,
+.formacion__item p:last-child {
   font-size: 15px;
-  margin-top: 3px;
+  line-height: 1.55;
+  margin-top: 4px;
+  text-wrap: pretty;
 }
 
-/* En escritorio, la ficha se lee en horizontal: cuatro columnas. */
-@media (min-width: 900px) {
-  .como-trabajo-summary { padding: 28px 32px 8px; }
-
-  .como-trabajo-summary h3 { margin-bottom: 20px; }
-
-  .como-trabajo-summary__list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .como-trabajo-summary__item,
-  .como-trabajo-summary__item:first-child {
-    padding: 0 0 0 16px;
-    border-top: none;
-    border-left: 1px solid var(--line);
-  }
-
-  .como-trabajo-summary__servicio { margin-top: 24px; }
-}
-
-.como-trabajo-summary__servicio {
+.programa__nota {
   font-size: 15px;
   line-height: 1.5;
   margin: 0;
-  padding: 16px 0 20px;
-  border-top: 1px solid var(--brand);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* A partir de tableta, los cuatro puntos en dos columnas. */
+@media (min-width: 700px) {
+  .programa { padding: 32px 36px; }
+  .programa__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
 }
 
 .como-trabajo-process {
@@ -782,16 +810,32 @@ button:focus-visible {
     gap: 72px;
     align-items: start;
   }
-
-  .sobre-mi-row__formacion .card-grid { grid-template-columns: 1fr; }
 }
 
-.sobre-mi-row__formacion {
+.formacion {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-top: 12px;
+  gap: 24px;
+  padding-top: 32px;
   border-top: 1px solid var(--line);
+}
+
+.formacion__item p:last-child { font-size: 16px; }
+
+/* En escritorio, la formación es una columna separada por una línea fina. */
+@media (min-width: 1024px) {
+  .formacion {
+    padding: 0 0 0 40px;
+    border-top: none;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.prose .lede {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--brand);
 }
 
 /* Opiniones: carrusel con scroll nativo y scroll-snap, sin reproducción
