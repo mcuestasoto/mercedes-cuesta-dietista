@@ -46,7 +46,7 @@
 
 /* 2. Variables */
 :root {
-  --bg: #F5F3EF; /* fondo */
+  --bg: #FAF9F6; /* fondo: blanco roto (22/12/2026) */
   --ink: #141414; /* tinta */
   --muted: #6E6B66; /* gris */
   --line: #C9C5BE; /* línea */
@@ -56,7 +56,7 @@
   --white: #FFF;
 
   --brand-hover: color-mix(in srgb, var(--brand) 80%, var(--accent) 20%);
-  --brand-active: color-mix(in srgb, var(--brand) 65%, var(--accent) 35%);
+  --brand-active: color-mix(in srgb, var(--brand) 72%, var(--accent) 28%); /* blanco encima: 4,9:1 */
 
   --font-title: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
