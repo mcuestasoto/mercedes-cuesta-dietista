@@ -261,6 +261,9 @@ if (carouselViewport && carouselTrack) {
   update();
 }
 
+/* Año del pie: el HTML trae uno por defecto y aquí se pone el actual. */
+document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
 /* Botón flotante de WhatsApp: nunca en páginas legales/404 (se
    detectan por su <main class="legal-main">). En la Home solo aparece
    cuando no hay ningún otro botón de WhatsApp a la vista: se oculta
