@@ -709,6 +709,18 @@ button:focus-visible {
   border-top: 1px solid var(--line);
 }
 
+/* Enlaces a WhatsApp dentro del texto (ficha y preguntas frecuentes). */
+.programa__nota a,
+.faq-item__answer a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.programa__nota a:hover,
+.faq-item__answer a:hover { color: var(--brand-hover); }
+
 /* A partir de tableta, los cuatro puntos en dos columnas. */
 @media (min-width: 700px) {
   .programa { padding: 32px 36px; }
