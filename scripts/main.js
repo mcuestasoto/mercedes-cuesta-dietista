@@ -265,20 +265,29 @@ if (carouselViewport && carouselTrack) {
    detectan por su <main class="legal-main">). En la Home solo aparece
    cuando no hay ningún otro botón de WhatsApp a la vista: se oculta
    mientras se ve el botón de la portada, el de «¿Hablamos?» o el pie,
-   para no duplicar botones ni tapar el de Contacto. */
+   para no duplicar botones ni tapar el de Contacto. También se oculta
+   en las preguntas frecuentes si taparía sus flechas (móvil y tableta). */
 const fab = document.querySelector('[data-whatsapp-fab]');
 const heroCta = document.querySelector('.hero__actions [data-whatsapp-link]');
 const contactoCta = document.querySelector('#contacto [data-whatsapp-link]');
 const footerEl = document.querySelector('.footer');
+const faqList = document.querySelector('.faq-list');
 
 if (fab && !document.querySelector('.legal-main') && heroCta && contactoCta && footerEl && 'IntersectionObserver' in window) {
   const visible = new Map([[heroCta, true], [contactoCta, false], [footerEl, false]]);
-  const render = () => fab.classList.toggle('is-visible', ![...visible.values()].some(Boolean));
+  let faqVisible = false;
+  const coversFaq = () => faqVisible && faqList.getBoundingClientRect().right > fab.getBoundingClientRect().left;
+  const render = () => fab.classList.toggle('is-visible', ![...visible.values()].some(Boolean) && !coversFaq());
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
+    entries.forEach((entry) => {
+      if (entry.target === faqList) faqVisible = entry.isIntersecting;
+      else visible.set(entry.target, entry.isIntersecting);
+    });
     render();
   });
   visible.forEach((_, el) => observer.observe(el));
+  if (faqList) observer.observe(faqList);
+  window.addEventListener('resize', render);
 }
 
 });
